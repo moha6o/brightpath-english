@@ -1,4 +1,4 @@
-# Présentation BrightPath English V2 à Monji
+# Présentation BrightPath English V2 à Mongi
 
 ## Démo de 60 secondes
 
@@ -6,8 +6,8 @@
 2. Ouvre une leçon : montre les cartes de vocabulaire anglais-thaï avec l’audio.
 3. Va dans **Speak** : lance l’audio, puis fais répéter une phrase au micro pour montrer le score.
 4. Va dans **Quiz** : montre que les exercices changent — vocabulaire, écoute, mot manquant, phrase à remettre en ordre et lecture.
-5. Termine par **Teacher** : choisis une leçon, copie le lien de devoir et explique que Monji peut l’envoyer par LINE à ses élèves.
-6. À la fin d’une leçon, l’élève peut copier son résultat et l’envoyer à Monji.
+5. Termine par **Teacher** : choisis une leçon, copie le lien de devoir et explique que Mongi peut l’envoyer par LINE à ses élèves.
+6. À la fin d’une leçon, l’élève peut copier son résultat et l’envoyer à Mongi.
 
 ## Phrase d’accroche
 
@@ -28,4 +28,4 @@
 
 ## Ce qui reste volontairement simple
 
-Le niveau reste facile parce que ce n’est pas un cours complet : c’est un entraînement après le cours de Monji. L’élève doit pouvoir terminer sa mission seul, en environ 10 minutes, sans se décourager.
+Le niveau reste facile parce que ce n’est pas un cours complet : c’est un entraînement après le cours de Mongi. L’élève doit pouvoir terminer sa mission seul, en environ 10 minutes, sans se décourager.

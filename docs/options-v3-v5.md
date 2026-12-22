@@ -5,7 +5,7 @@
 BrightPath peut devenir trois produits en un :
 
 1. **Une application de devoirs pour les élèves** : missions courtes, jeux, parole, lecture, écriture et révisions intelligentes.
-2. **Un poste de pilotage pour Monji** : classes, devoirs, calendrier, résultats, fiches imprimables et rapports aux parents.
+2. **Un poste de pilotage pour Mongi** : classes, devoirs, calendrier, résultats, fiches imprimables et rapports aux parents.
 3. **Un assistant de développement pour son activité** : Muse prépare les leçons, les visuels, les publications, le suivi des prospects et les résumés du matin.
 
 Le niveau doit rester facile pour l’élève. La puissance doit être dans le système autour, pas dans des exercices trop difficiles.
@@ -27,7 +27,7 @@ Claude Code n’est pas nécessaire. Il pourrait seulement servir de relecture t
 
 ## Niveau 1 — V3 Démo choc, gratuite et sans compte
 
-Objectif : impressionner Monji et donner envie aux élèves de revenir chaque jour.
+Objectif : impressionner Mongi et donner envie aux élèves de revenir chaque jour.
 
 ### Élève
 
@@ -45,7 +45,7 @@ Objectif : impressionner Monji et donner envie aux élèves de revenir chaque jo
 
 ### Professeur
 
-- Créateur de leçon sans code : Monji saisit ses mots et phrases, l’application génère les exercices.
+- Créateur de leçon sans code : Mongi saisit ses mots et phrases, l’application génère les exercices.
 - Aperçu avant publication, comme pour tes visuels Mood Tropical.
 - Devoirs avec date, message et QR code.
 - Fiches de travail, cartes de vocabulaire et certificats imprimables.
@@ -53,7 +53,7 @@ Objectif : impressionner Monji et donner envie aux élèves de revenir chaque jo
 
 ## Niveau 2 — V4 Teacher OS, avec comptes et suivi réel
 
-Objectif : Monji voit réellement qui a fait ses devoirs, sans demander de capture d’écran.
+Objectif : Mongi voit réellement qui a fait ses devoirs, sans demander de capture d’écran.
 
 - Comptes professeur, élèves et parents.
 - Code de classe simple pour rejoindre sans mot de passe compliqué.
@@ -62,7 +62,7 @@ Objectif : Monji voit réellement qui a fait ses devoirs, sans demander de captu
 - Carte des compétences : vocabulaire, écoute, parole, lecture, écriture.
 - Mots et erreurs les plus fréquents dans la classe.
 - Calendrier des cours à domicile et rappels regroupés.
-- Résumé du matin pour Monji : cours du jour, devoirs en retard, élèves à relancer.
+- Résumé du matin pour Mongi : cours du jour, devoirs en retard, élèves à relancer.
 - Exports PDF et Excel.
 - Variantes de quiz différentes pour chaque élève afin de limiter la copie.
 
@@ -81,14 +81,14 @@ Objectif : aider l’élève au moment précis où il bloque.
 
 Limites à décider avant : coût de l’IA, compte et clé côté serveur, accord des parents, protection des données des enfants et règles de sécurité. Aucune clé IA ne doit être mise dans le site public.
 
-## Niveau 4 — Développer l’activité de Monji
+## Niveau 4 — Développer l’activité de Mongi
 
 Objectif : BrightPath ne sert pas seulement aux élèves actuels, il aide aussi à en trouver de nouveaux.
 
 - Page locale « English tutor in Phuket » travaillée pour Google.
 - Fiche Google, avis parents et demandes d’avis après les cours.
 - Publications Facebook, Instagram et TikTok préparées par Muse.
-- Veille des parents qui cherchent un professeur d’anglais, avec validation de Monji avant tout contact.
+- Veille des parents qui cherchent un professeur d’anglais, avec validation de Mongi avant tout contact.
 - Réservation d’un cours d’essai.
 - Suivi des prospects, forfaits, paiements et renouvellements.
 - Itinéraires de cours à domicile et rappels.
@@ -105,13 +105,13 @@ Inspiration directe de Mood Tropical : veille prospects, fiches Google, SEO loca
 - Préparation aux examens de l’école.
 - Conversations : famille, école, nourriture, voyage, sport, santé, avenir.
 - Histoires situées à Phuket et dans la vie des élèves.
-- Mini-vidéos ou audios avec la vraie voix de Monji.
+- Mini-vidéos ou audios avec la vraie voix de Mongi.
 
 ## Ma recommandation
 
 1. **V3 Démo choc** d’abord : gratuite, rapide, visible immédiatement.
-2. **V4 Teacher OS** ensuite, si Monji veut suivre réellement ses élèves.
+2. **V4 Teacher OS** ensuite, si Mongi veut suivre réellement ses élèves.
 3. **V5 IA** seulement après validation par les élèves et accord des parents.
-4. **Développement commercial** quand Monji décidera s’il veut plus d’élèves.
+4. **Développement commercial** quand Mongi décidera s’il veut plus d’élèves.
 
 La mauvaise direction serait de tout construire d’un coup. La bonne est de faire une V3 spectaculaire mais simple, la tester avec de vrais élèves, puis ajouter le suivi professeur.
