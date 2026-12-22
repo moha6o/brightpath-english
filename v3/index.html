@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17324d">
+<meta name="description" content="BrightPath English — fun English homework practice for Thai students aged 11–15.">
+<title>BrightPath English V3 — Homework Quest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#17324d;--navy2:#0f2438;--blue:#2563eb;--sky:#eaf3ff;--mint:#dff7ea;--green:#15965c;
+  --coral:#ff6b5e;--pink:#f40679;--gold:#ffc93c;--purple:#7c5cff;--ink:#182433;--muted:#64748b;
+  --line:#dbe4ee;--bg:#f4f7fb;--card:#fff;--shadow:0 14px 36px rgba(23,50,77,.10);--radius:22px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 8% 0,#ffe9f4 0,transparent 28rem),radial-gradient(circle at 95% 8%,#dff7ea 0,transparent 26rem),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(219,228,238,.9)}
+.topbar-in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto;text-decoration:none;color:var(--ink)}
+.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--gold),var(--coral) 58%,var(--pink));box-shadow:0 8px 20px rgba(244,6,121,.25)}
+.brand b{display:block;font-size:19px;line-height:1.05;color:var(--navy)}
+.brand small{color:var(--muted);font-weight:650}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:800;color:var(--navy);white-space:nowrap}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;color:var(--navy)}
+main{max-width:1180px;margin:auto;padding:22px 18px 96px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,5vw,48px);color:#fff;background:linear-gradient(125deg,var(--navy2),#245b8f 55%,#15965c);box-shadow:var(--shadow)}
+.hero:after{content:"✦  ✦  ✦";position:absolute;right:28px;top:20px;color:rgba(255,255,255,.35);letter-spacing:18px;font-size:24px}
+.eyebrow{display:inline-flex;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:850;letter-spacing:.02em}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:16px 0 10px;max-width:760px}
+.hero h1 .hl{color:var(--gold)}
+.hero p{max-width:680px;color:#e6f2ff;font-size:clamp(16px,2.4vw,20px);margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{border:0;border-radius:14px;padding:12px 17px;background:var(--blue);color:#fff;font-weight:850;box-shadow:0 8px 18px rgba(37,99,235,.22);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:#5b4300;box-shadow:0 8px 18px rgba(255,201,60,.28)}
+.btn.green{background:var(--green);box-shadow:0 8px 18px rgba(21,150,92,.24)}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--sky);color:#174ea6;box-shadow:none}
+.btn.small{padding:8px 12px;border-radius:11px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px rgba(23,50,77,.05)}
+.card h2,.card h3{color:var(--navy);margin-top:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 0 14px}
+.section-head h2{margin:0;color:var(--navy);font-size:clamp(24px,4vw,34px)}
+.section-head p{margin:3px 0 0;color:var(--muted)}
+.stats{margin-top:16px}
+.stat{text-align:left}
+.stat .num{font-size:32px;font-weight:900;color:var(--navy);line-height:1}
+.stat .label{color:var(--muted);font-weight:700;margin-top:5px}
+.progress{height:11px;background:#e8eef5;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#35c47c);transition:width .5s}
+.mission{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.mission:last-child{border-bottom:0}
+.check{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef3f8;font-weight:900;color:var(--muted)}
+.check.done{background:var(--mint);color:var(--green)}
+.lesson-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lesson-card{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;min-height:178px;box-shadow:0 5px 16px rgba(23,50,77,.05);transition:transform .15s,border-color .15s}
+.lesson-card:hover{transform:translateY(-3px);border-color:#9bc4ff}
+.lesson-card .icon{font-size:34px}
+.lesson-card h3{margin:9px 0 4px;color:var(--navy);font-size:17px;line-height:1.25}
+.lesson-card p{margin:0;color:var(--muted);font-size:14px}
+.lesson-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:850;color:var(--muted);font-size:13px}
+.stars{color:#f5a623;letter-spacing:1px}
+.chapter{margin:24px 0 10px;display:flex;align-items:center;gap:10px;color:var(--navy)}
+.chapter:before{content:"";width:34px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--gold))}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search]{flex:1;min-width:210px}
+input,select,textarea{border:1px solid #bdcad8;border-radius:13px;padding:11px 13px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:112px;resize:vertical}
+label{font-weight:800;color:var(--navy)}
+.assignment{margin-bottom:16px;border:2px solid #ffd166;background:linear-gradient(135deg,#fff8df,#fff);border-radius:24px;padding:18px 20px;box-shadow:var(--shadow)}
+.assignment h2{margin:0 0 4px;color:var(--navy)}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:4px;background:rgba(23,50,77,.94);backdrop-filter:blur(14px);padding:6px;border-radius:999px;box-shadow:0 16px 36px rgba(15,36,56,.32)}
+.bottomnav button{border:0;background:transparent;color:#cfe2f5;padding:10px 15px;border-radius:999px;font-weight:850}
+.bottomnav button.active{background:#fff;color:var(--navy)}
+.view{display:none}
+.view.active{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lesson-hero{border-radius:28px;padding:clamp(22px,4vw,38px);color:#fff;background:linear-gradient(125deg,var(--navy),#28618f);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.lesson-hero .bigicon{font-size:58px;float:right;margin-left:16px}
+.lesson-hero h1{margin:8px 0 6px;font-size:clamp(30px,5vw,48px);line-height:1.08}
+.lesson-hero p{margin:0;color:#dcecff}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+.step{border:1px solid var(--line);background:#fff;border-radius:15px;padding:11px 8px;font-weight:850;color:var(--muted);text-align:center}
+.step.active{background:var(--sky);border-color:#9bc4ff;color:#174ea6}
+.step.done{background:var(--mint);border-color:#8ed8ae;color:#11663d}
+.flash-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:stretch}
+.flashcard{min-height:300px;border:0;border-radius:28px;padding:30px;background:linear-gradient(145deg,#fff,#eef6ff);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flashcard .emoji{font-size:58px}
+.flashcard .word{font-size:clamp(38px,7vw,64px);font-weight:950;color:var(--navy);line-height:1.05;margin:10px 0}
+.flashcard .thaiword{font-size:28px;font-weight:850;color:var(--green)}
+.wordlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.wordchip{border:1px solid var(--line);background:#f8fbff;border-radius:15px;padding:11px;text-align:left}
+.wordchip b{display:block;color:var(--navy)}
+.wordchip span{color:var(--muted);font-size:14px}
+.sentence{font-size:clamp(22px,4vw,32px);font-weight:900;color:var(--navy);background:var(--sky);border-radius:18px;padding:18px;margin:12px 0}
+.thai{color:#55708a}
+.dialogue{display:grid;gap:9px}
+.bubble{max-width:86%;padding:12px 15px;border-radius:18px;background:#f1f5fa}
+.bubble.b{margin-left:auto;background:var(--mint)}
+.bubble b{color:var(--navy)}
+.reading{font-size:19px;line-height:1.75;background:#fffaf0;border:1px solid #ffe1a8;border-radius:18px;padding:19px}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:15px;padding:14px 16px;margin:9px 0;font-weight:750;transition:border-color .15s,background .15s}
+.choice:hover{border-color:#9bc4ff;background:#f7fbff}
+.choice.correct{background:#e9f8ef;border-color:#2a9d63}
+.choice.wrong{background:#fff0ef;border-color:#ff8a80}
+.feedback{border-radius:15px;padding:13px 15px;margin:13px 0;font-weight:750}
+.feedback.good{background:var(--mint);color:#11663d}
+.feedback.bad{background:#fff0ef;color:#9c2b22}
+.feedback.info{background:var(--sky);color:#174ea6}
+.token-bank,.token-answer{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;border:2px dashed #c7d6e6;border-radius:16px;padding:10px;margin:10px 0;background:#fbfdff}
+.token{border:1px solid #b9d2ee;background:#fff;color:var(--navy);border-radius:999px;padding:8px 13px;font-weight:850}
+.token.used{opacity:.32}
+.score-ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--green) calc(var(--score)*1%),#e8eef5 0);position:relative}
+.score-ring:before{content:"";position:absolute;inset:10px;background:#fff;border-radius:50%}
+.score-ring b{position:relative;font-size:28px;color:var(--navy)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:var(--mint);color:#11663d;font-weight:850;font-size:13px}
+.badge.gold{background:#fff1c2;color:#7a5700}
+.badge.pink{background:#ffe4f1;color:#a30a55}
+.empty{text-align:center;padding:34px 20px;color:var(--muted)}
+.empty .big{font-size:52px}
+.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;margin:12px 0}
+.linkbox{word-break:break-all;background:#f4f7fb;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-12px);z-index:60;background:var(--navy);color:#fff;padding:12px 17px;border-radius:999px;font-weight:850;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+.footer{text-align:center;color:var(--muted);margin-top:34px;font-size:14px}
+.print-only{display:none}
+@media(max-width:900px){.lesson-grid{grid-template-columns:repeat(3,1fr)}.grid.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  main{padding:14px 13px 92px}.topbar-in{padding:10px 13px}.brand small{display:none}.pill{padding:6px 9px}
+  .grid.two,.grid.three,.teacher-grid,.flash-wrap{grid-template-columns:1fr}.lesson-grid{grid-template-columns:repeat(2,1fr)}
+  .stepper{grid-template-columns:repeat(6,minmax(62px,1fr));overflow-x:auto;padding-bottom:4px}.step{font-size:13px}
+  .bottomnav{width:calc(100vw - 20px);justify-content:space-between}.bottomnav button{padding:10px 11px;font-size:14px}
+  .hero{border-radius:24px}.lesson-hero .bigicon{font-size:42px}.wordlist{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){.lesson-grid{grid-template-columns:1fr}.grid.four{grid-template-columns:1fr 1fr}.brand b{font-size:15px;white-space:nowrap}.logo{width:40px;height:40px}.topbar .pill:nth-of-type(2){display:none}.iconbtn{white-space:nowrap;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff}.topbar,.bottomnav,.no-print{display:none!important}main{padding:0;max-width:none}
+  .view{display:none!important}.print-only{display:block;color:#111}.print-only h1{color:#17324d}
+  .print-only table{width:100%;border-collapse:collapse}.print-only td,.print-only th{border:1px solid #bbb;padding:8px;text-align:left}
+}
+
+body.dark{--bg:#0d1826;--card:#162638;--ink:#eef6ff;--muted:#a9bdd1;--line:#2b435c;--sky:#1d3a57;--mint:#173d2d}
+body.dark .topbar{background:rgba(13,24,38,.9)}
+body.dark .card,body.dark .lesson-card,body.dark .step,body.dark .choice,body.dark input,body.dark select,body.dark textarea{background:var(--card);color:var(--ink)}
+body.dark .flashcard{background:linear-gradient(145deg,#162638,#1d3a57)}
+body.large{font-size:19px}
+.avatar-card{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.avatar{width:112px;height:112px;border-radius:34px;display:grid;place-items:center;font-size:64px;background:linear-gradient(145deg,#fff1c2,#ffe4f1);box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge.locked{opacity:.38;filter:grayscale(1)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-btn{border:2px solid var(--line);background:#fff;border-radius:15px;padding:14px;font-weight:850;color:var(--navy)}
+body.dark .match-btn{background:var(--card);color:var(--ink)}
+.match-btn.selected{border-color:var(--blue);background:var(--sky)}
+.match-btn.done{background:var(--mint);border-color:#2a9d63;opacity:.65}
+.story-word{border:0;background:transparent;color:inherit;font:inherit;padding:0 1px;border-radius:5px}
+.story-word.known{background:#fff1c2;color:#6b4e00;font-weight:800}
+body.dark .story-word.known{background:#5b4300;color:#fff1c2}
+.heat{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.heat div{border-radius:12px;padding:10px;text-align:center;font-weight:850;background:#eef3f8;color:var(--navy)}
+.heat .good{background:#c9f2d8}.heat .mid{background:#fff1c2}.heat .low{background:#ffd9d4}
+.table-wrap{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;min-width:560px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+.word-ok{color:var(--green);font-weight:900}.word-miss{color:#d6453d;font-weight:900;text-decoration:underline}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.kpi-grid{grid-template-columns:1fr 1fr}.avatar-card{grid-template-columns:1fr;text-align:center}.avatar{margin:auto}.heat{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.bottomnav{gap:0}.bottomnav button{padding:9px 6px;font-size:12.5px;white-space:nowrap}}
+
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <a class="brand" href="#" onclick="showView('home');return false" aria-label="BrightPath English home">
+      <span class="logo">🌟</span><span><b>BrightPath English</b><small>Homework Quest V3 · ภารกิจการบ้าน</small></span>
+    </a>
+    <span class="pill" title="Experience points">⭐ <span id="xpTop">0</span> XP</span>
+    <span class="pill" title="Study streak">🔥 <span id="streakTop">0</span></span>
+    <button class="iconbtn" id="thaiToggle" onclick="toggleThai()" aria-pressed="true">ไทย ON</button>
+  </div>
+</header>
+
+<main>
+  <div id="assignmentBanner"></div>
+
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <span class="eyebrow">FOR STUDENTS AGED 11–15 · สำหรับนักเรียนอายุ 11–15 ปี</span>
+      <h1>Homework, but make it a <span class="hl">quest.</span></h1>
+      <p>Learn the words, listen, speak, play the quiz and finish your English mission in about 10 minutes.<br><span data-thai>เรียนคำศัพท์ ฟัง พูด เล่นแบบทดสอบ และทำภารกิจภาษาอังกฤษให้เสร็จในประมาณ 10 นาที</span></p>
+      <div class="hero-actions">
+        <button class="btn gold" id="continueBtn" onclick="continueLesson()">▶ Continue my quest</button>
+        <button class="btn ghost" onclick="showView('lessons')">🗺️ Choose a lesson</button>
+        <button class="btn ghost" onclick="showView('review')">🧠 Review mistakes</button>
+      </div>
+    </div>
+
+    <div class="grid four stats">
+      <div class="card stat"><div class="num" id="statLessons">0/20</div><div class="label">Lessons completed<br><span data-thai>บทเรียนที่ทำเสร็จ</span></div></div>
+      <div class="card stat"><div class="num" id="statStars">0</div><div class="label">Stars earned<br><span data-thai>ดาวที่ได้รับ</span></div></div>
+      <div class="card stat"><div class="num" id="statWords">0</div><div class="label">Words practised<br><span data-thai>คำศัพท์ที่ฝึก</span></div></div>
+      <div class="card stat"><div class="num" id="statAccuracy">—</div><div class="label">Quiz accuracy<br><span data-thai>ความแม่นยำแบบทดสอบ</span></div></div>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h2>🎯 Today’s 10-minute mission</h2>
+        <p class="muted" data-thai>ภารกิจวันนี้ ใช้เวลาประมาณ 10 นาที</p>
+        <div id="dailyMission"></div>
+        <div class="progress" aria-label="Daily mission progress"><div id="dailyBar" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <h2>👋 Make it yours</h2>
+        <p class="muted">Your name is used in speaking and writing practice. It stays on this device.</p>
+        <div class="field"><label for="studentName">My name · ชื่อของฉัน</label><input id="studentName" maxlength="40" placeholder="Example: Nina" autocomplete="name"></div>
+        <button class="btn soft" onclick="saveName()">Save my name</button>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3>📱 Use it like an app</h3>
+        <p class="muted small">Open this page in Chrome or Safari, then choose <b>Add to Home Screen</b>. Your progress is saved on this phone or computer.</p>
+      </div>
+    </div>
+
+    <div class="section-head"><div><h2>Your next adventure</h2><p>Short lessons, real speaking, no boring homework feeling.</p></div><button class="btn soft" onclick="showView('lessons')">See all 20 lessons →</button></div>
+    <div id="nextLesson"></div><div id="homeExtra"></div>
+  </section>
+
+  <section id="view-lessons" class="view">
+    <div class="section-head" style="margin-top:4px"><div><h2>🗺️ Lesson map</h2><p>20 focused lessons · 120 useful words · <span data-thai>20 บทเรียน · 120 คำศัพท์ที่ใช้ได้จริง</span></p></div></div>
+    <div class="toolbar card" style="padding:14px">
+      <input type="search" id="lessonSearch" placeholder="Search a lesson… e.g. animals, food, questions" oninput="renderLessons()">
+      <select id="lessonFilter" onchange="renderLessons()" aria-label="Filter lessons">
+        <option value="all">All lessons</option><option value="todo">Not finished</option><option value="done">Completed</option>
+      </select>
+    </div>
+    <div id="lessonMap"></div>
+  </section>
+
+  <section id="view-lesson" class="view"><div id="lessonRoot"></div></section>
+
+  <section id="view-stories" class="view">
+    <div class="section-head" style="margin-top:4px"><div><h2>📚 Story library</h2><p>Short stories with audio. Tap a highlighted word to see Thai.</p></div></div>
+    <div id="storyRoot"></div>
+  </section>
+  <section id="view-placement" class="view"><div id="placementRoot"></div></section>
+  <section id="view-review" class="view">
+    <div class="section-head" style="margin-top:4px"><div><h2>🧠 Smart review</h2><p>Your mistakes come back here until they become easy. <span data-thai>คำที่ผิดจะกลับมาให้ทบทวนจนจำได้</span></p></div></div>
+    <div id="reviewRoot"></div>
+  </section>
+
+  <section id="view-teacher" class="view">
+    <div class="section-head" style="margin-top:4px"><div><h2>🍎 Teacher studio</h2><p>Create a homework link for one lesson. No student account and no student data sent to a server.</p></div></div>
+    <div class="teacher-grid">
+      <div class="card">
+        <h3>🔗 Create a homework assignment</h3>
+        <div class="field"><label for="assignLesson">Lesson</label><select id="assignLesson" onchange="updateAssignmentLink()"></select></div>
+        <div class="field"><label for="assignTitle">Assignment title</label><input id="assignTitle" maxlength="80" placeholder="English homework — Lesson 8" oninput="updateAssignmentLink()"></div>
+        <div class="field"><label for="assignMessage">Message for students</label><textarea id="assignMessage" maxlength="240" placeholder="Please finish the words, speaking and quiz." oninput="updateAssignmentLink()"></textarea></div>
+        <div class="field"><label for="assignDue">Due date (optional)</label><input id="assignDue" type="date" onchange="updateAssignmentLink()"></div>
+        <label>Student link</label>
+        <div class="linkbox" id="assignmentLink"></div>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn" onclick="copyAssignmentLink()">📋 Copy link</button>
+          <button class="btn soft" onclick="shareAssignment()">↗ Share</button>
+          <button class="btn ghost" onclick="previewAssignment()">👀 Preview</button>
+        </div>
+        <p class="muted small">Send the link by LINE, WhatsApp or QR code. The student opens exactly the lesson you chose.</p>
+      </div>
+      <div class="card">
+        <h3>🖨️ Printable worksheet</h3>
+        <p class="muted">Print the selected lesson as a paper worksheet for class or homework.</p>
+        <button class="btn gold" onclick="printWorksheet()">Print worksheet</button>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3>💾 Progress backup</h3>
+        <p class="muted small">Progress lives in this browser. Export a backup before changing phone or computer, then import it on the new device.</p>
+        <div class="toolbar">
+          <button class="btn soft" onclick="exportProgress()">⬇ Export progress</button>
+          <label class="btn ghost" for="importFile" style="display:inline-block">⬆ Import progress</label>
+          <input id="importFile" type="file" accept="application/json" class="hide" onchange="importProgress(event)" style="display:none">
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3>↺ Start again</h3>
+        <p class="muted small">Clear XP, stars, mistakes and completed lessons on this device.</p>
+        <button class="btn ghost" onclick="resetProgress()">Reset progress</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>How to use BrightPath with your class</h3>
+      <div class="grid three">
+        <div><b>1. Teach it first</b><p class="muted">Introduce the topic in your lesson, as usual.</p></div>
+        <div><b>2. Send one link</b><p class="muted">Students practise words, listening, speaking, reading and writing at home.</p></div>
+        <div><b>3. Ask for the report</b><p class="muted">At the end, the student can copy a short result and send it to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="teacherExtra"></div>
+  <p class="footer no-print">BrightPath English · Learn a little every day · <span data-thai>เรียนภาษาอังกฤษวันละนิดทุกวัน</span></p>
+</main>
+
+<nav class="bottomnav no-print" aria-label="Main navigation">
+  <button data-nav="home" class="active" onclick="showView('home')">🏠 Home</button>
+  <button data-nav="lessons" onclick="showView('lessons')">🗺️ Lessons</button>
+  <button data-nav="stories" onclick="showView('stories')">📚 Stories</button>
+  <button data-nav="review" onclick="showView('review')">🧠 Review</button>
+  <button data-nav="teacher" onclick="showView('teacher')">🍎 Teacher</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot" class="print-only"></div>
+
+<script>
+const LESSONS = [{"id":1,"title":"Greetings and Introductions","thaiTitle":"ทักทายและแนะนำตัว","words":["hello","good morning","name","student","teacher","friend"],"sentences":["Hello!","My name is ____.","Nice to meet you."],"thai":["สวัสดี","ฉันชื่อ ____","ยินดีที่ได้รู้จัก"],"icon":"👋","thaiWords":["สวัสดี","สวัสดีตอนเช้า","ชื่อ","นักเรียน","ครู","เพื่อน"],"tipEn":"Say “Good morning” before lunch. Smile and say your name clearly.","tipTh":"ใช้ “Good morning” ก่อนเที่ยง ยิ้มและบอกชื่อของตัวเองให้ชัดเจน","dialogue":[["A","Good morning! What is your name?"],["B","Good morning. My name is Nok."],["A","Nice to meet you, Nok. Are you a new student?"],["B","Yes, I am. Nice to meet you too."]],"dialogueTh":"ทักทายตอนเช้า ถามชื่อ และบอกว่ายินดีที่ได้รู้จักกัน","reading":"Mali is a new student at school. In the morning, she meets her teacher near the classroom. “Good morning,” Mali says. “My name is Mali.” Her teacher smiles and says, “Nice to meet you.” Then Mali meets a kind friend. They walk into the classroom together and sit near the window.","readingTh":"มะลิเป็นนักเรียนใหม่ที่โรงเรียน ตอนเช้าเธอพบครูใกล้ห้องเรียน มะลิพูดว่า “สวัสดีตอนเช้าค่ะ หนูชื่อมะลิ” ครูยิ้มและพูดว่า “ยินดีที่ได้รู้จัก” จากนั้นมะลิพบเพื่อนที่ใจดี พวกเธอเดินเข้าห้องเรียนด้วยกันและนั่งใกล้หน้าต่าง","readingQuestion":"Where does Mali meet her teacher?","readingChoices":["Near the classroom","At the market","In the garden"],"readingAnswer":0,"writingEn":"Write three sentences: your name, your school, and one friend.","writingTh":"เขียนสามประโยค: ชื่อของคุณ โรงเรียนของคุณ และเพื่อนหนึ่งคน","challenge":"I am happy to meet my new teacher and make new friends at school."},{"id":2,"title":"My Family","thaiTitle":"ครอบครัวของฉัน","words":["mother","father","sister","brother","parents","family"],"sentences":["This is my family.","I have one brother.","I love my family."],"thai":["นี่คือครอบครัวของฉัน","ฉันมีพี่ชาย/น้องชายหนึ่งคน","ฉันรักครอบครัวของฉัน"],"icon":"👨‍👩‍👧‍👦","thaiWords":["แม่","พ่อ","พี่สาวหรือน้องสาว","พี่ชายหรือน้องชาย","พ่อแม่","ครอบครัว"],"tipEn":"Use “This is my…” to introduce a person in your family.","tipTh":"ใช้ “This is my…” เพื่อแนะนำคนในครอบครัว","dialogue":[["A","Is this your family photo?"],["B","Yes. This is my mother and this is my father."],["A","Who is the tall boy?"],["B","He is my brother. My sister is next to him."]],"dialogueTh":"ดูรูปครอบครัวและแนะนำแม่ พ่อ พี่ชาย และพี่สาว","reading":"Arthit has a small family. His father works in a shop, and his mother is a nurse. He has one sister and one brother. On Sunday, they eat lunch together at home. His sister helps his mother in the kitchen. Arthit plays with his brother in the garden. He loves his family very much.","readingTh":"อาทิตย์มีครอบครัวเล็ก ๆ พ่อของเขาทำงานในร้านค้า และแม่ของเขาเป็นพยาบาล เขามีพี่สาวหนึ่งคนและพี่ชายหนึ่งคน ในวันอาทิตย์ พวกเขากินอาหารกลางวันด้วยกันที่บ้าน พี่สาวช่วยแม่ในห้องครัว อาทิตย์เล่นกับพี่ชายในสวน เขารักครอบครัวของเขามาก","readingQuestion":"What does Arthit’s mother do?","readingChoices":["She is a nurse.","She works in a shop.","She is a teacher."],"readingAnswer":0,"writingEn":"Draw your family and write one sentence about each person.","writingTh":"วาดครอบครัวของคุณและเขียนหนึ่งประโยคเกี่ยวกับแต่ละคน","challenge":"My parents work hard, but we always have dinner together on Sunday."},{"id":3,"title":"Numbers and Age","thaiTitle":"ตัวเลขและอายุ","words":["one","two","ten","twenty","thirty","years old"],"sentences":["I am twelve years old.","How old are you?","There are five books."],"thai":["ฉันอายุสิบสองปี","คุณอายุเท่าไร","มีหนังสือห้าเล่ม"],"icon":"🔢","thaiWords":["หนึ่ง","สอง","สิบ","ยี่สิบ","สามสิบ","อายุ … ปี"],"tipEn":"Say “I am twelve years old,” not “I have twelve years.”","tipTh":"พูดว่า “I am twelve years old” ไม่ใช่ “I have twelve years”","dialogue":[["A","How old are you?"],["B","I am thirteen years old."],["A","How many students are in your class?"],["B","There are thirty students."]],"dialogueTh":"ถามอายุและจำนวนนักเรียนในห้องเรียน","reading":"Pim is twelve years old. Her brother is ten, and her sister is twenty. There are thirty students in Pim’s class. Her teacher has ten red pens and twenty blue pens. Pim has two pencils in her bag. She gives one pencil to her friend because her friend does not have a pencil today.","readingTh":"พิมอายุสิบสองปี น้องชายของเธออายุสิบปี และพี่สาวอายุยี่สิบปี มีนักเรียนสามสิบคนในห้องของพิม ครูของเธอมีปากกาแดงสิบด้ามและปากกาน้ำเงินยี่สิบด้าม พิมมีดินสอสองแท่งในกระเป๋า เธอให้ดินสอหนึ่งแท่งแก่เพื่อน เพราะวันนี้เพื่อนไม่มีดินสอ","readingQuestion":"How many students are in Pim’s class?","readingChoices":["Ten","Twenty","Thirty"],"readingAnswer":2,"writingEn":"Write your age and count five things in your bag.","writingTh":"เขียนอายุของคุณและนับของห้าอย่างในกระเป๋า","challenge":"There are twenty-five students in my class, and most of us are twelve years old."},{"id":4,"title":"Classroom Objects","thaiTitle":"สิ่งของในห้องเรียน","words":["book","pencil","ruler","eraser","desk","schoolbag"],"sentences":["Open your book.","This is my pencil.","The ruler is on the desk."],"thai":["เปิดหนังสือของคุณ","นี่คือดินสอของฉัน","ไม้บรรทัดอยู่บนโต๊ะ"],"icon":"🎒","thaiWords":["หนังสือ","ดินสอ","ไม้บรรทัด","ยางลบ","โต๊ะนักเรียน","กระเป๋านักเรียน"],"tipEn":"Use “on the desk” for things on top of the desk.","tipTh":"ใช้ “on the desk” สำหรับของที่อยู่บนโต๊ะ","dialogue":[["A","Where is my ruler?"],["B","It is on your desk, next to your book."],["A","Thank you. Is this your eraser?"],["B","No, my eraser is in my schoolbag."]],"dialogueTh":"ถามหาไม้บรรทัดและยางลบในห้องเรียน","reading":"In English class, Beam opens his schoolbag. He takes out a book, a pencil, and a ruler. His eraser is not in his bag. He looks on his desk and under his chair. His friend finds the eraser near the door. Beam smiles and says thank you. Now he is ready to study.","readingTh":"ในวิชาภาษาอังกฤษ บีมเปิดกระเป๋านักเรียน เขาหยิบหนังสือ ดินสอ และไม้บรรทัดออกมา ยางลบของเขาไม่ได้อยู่ในกระเป๋า เขามองบนโต๊ะและใต้เก้าอี้ เพื่อนของเขาพบยางลบใกล้ประตู บีมยิ้มและพูดขอบคุณ ตอนนี้เขาพร้อมเรียนแล้ว","readingQuestion":"Where does Beam’s friend find the eraser?","readingChoices":["In the schoolbag","Under the chair","Near the door"],"readingAnswer":2,"writingEn":"Write five things in your schoolbag.","writingTh":"เขียนของห้าอย่างที่อยู่ในกระเป๋านักเรียนของคุณ","challenge":"Please put your book, pencil, and ruler on the desk before the lesson starts."},{"id":5,"title":"Colours and Shapes","thaiTitle":"สีและรูปทรง","words":["red","blue","green","yellow","circle","square"],"sentences":["My bag is blue.","I can see a red circle.","The window is square."],"thai":["กระเป๋าของฉันสีฟ้า","ฉันเห็นวงกลมสีแดง","หน้าต่างเป็นรูปสี่เหลี่ยม"],"icon":"🎨","thaiWords":["สีแดง","สีน้ำเงิน","สีเขียว","สีเหลือง","วงกลม","สี่เหลี่ยมจัตุรัส"],"tipEn":"Put the colour before the thing: “a red bag.”","tipTh":"วางสีไว้หน้าสิ่งของ เช่น “a red bag”","dialogue":[["A","What colour is your bag?"],["B","It is green and yellow."],["A","I can see a red circle on it."],["B","Yes, and there is a blue square too."]],"dialogueTh":"คุยเรื่องสีและรูปทรงบนกระเป๋า","reading":"Fah likes drawing pictures. Today she draws a house with a red door and a yellow roof. The windows are blue squares. In the garden, she draws green trees and a big circle for the sun. Her friend says the picture is bright and happy. Fah puts it on the classroom wall.","readingTh":"ฟ้าชอบวาดรูป วันนี้เธอวาดบ้านที่มีประตูสีแดงและหลังคาสีเหลือง หน้าต่างเป็นสี่เหลี่ยมสีน้ำเงิน ในสวน เธอวาดต้นไม้สีเขียวและวงกลมใหญ่แทนดวงอาทิตย์ เพื่อนของเธอบอกว่ารูปนี้สดใสและมีความสุข ฟ้าติดรูปไว้บนผนังห้องเรียน","readingQuestion":"What colour is the roof in Fah’s picture?","readingChoices":["Red","Blue","Yellow"],"readingAnswer":2,"writingEn":"Draw a house and label four colours and two shapes.","writingTh":"วาดบ้านและเขียนชื่อสีสี่สีกับรูปทรงสองรูป","challenge":"The green trees and yellow flowers make the garden look bright and cheerful."},{"id":6,"title":"Days and Months","thaiTitle":"วันและเดือน","words":["Monday","Tuesday","Friday","January","June","December"],"sentences":["Today is Monday.","My birthday is in June.","There are twelve months."],"thai":["วันนี้คือวันจันทร์","วันเกิดของฉันอยู่ในเดือนมิถุนายน","มีสิบสองเดือน"],"icon":"📅","thaiWords":["วันจันทร์","วันอังคาร","วันศุกร์","เดือนมกราคม","เดือนมิถุนายน","เดือนธันวาคม"],"tipEn":"Use “on” with days and “in” with months: on Friday, in June.","tipTh":"ใช้ “on” กับวัน และ “in” กับเดือน เช่น on Friday, in June","dialogue":[["A","What day is it today?"],["B","Today is Tuesday."],["A","When is your birthday?"],["B","My birthday is in December."]],"dialogueTh":"ถามว่าวันนี้เป็นวันอะไรและวันเกิดอยู่ในเดือนไหน","reading":"Niran has a busy week. He has English on Monday and music on Tuesday. On Friday, he plays football with his friends. His birthday is in June, so his family has a small party at home. In January, he visits his grandparents. In December, he helps his teacher decorate the classroom for a school event.","readingTh":"นิรันดร์มีสัปดาห์ที่ยุ่ง เขามีวิชาภาษาอังกฤษในวันจันทร์และวิชาดนตรีในวันอังคาร ในวันศุกร์ เขาเล่นฟุตบอลกับเพื่อน ๆ วันเกิดของเขาอยู่ในเดือนมิถุนายน ครอบครัวจึงจัดงานเล็ก ๆ ที่บ้าน ในเดือนมกราคม เขาไปเยี่ยมปู่ย่าตายาย ในเดือนธันวาคม เขาช่วยครูตกแต่งห้องเรียนสำหรับกิจกรรมของโรงเรียน","readingQuestion":"When does Niran play football?","readingChoices":["On Friday","On Monday","In January"],"readingAnswer":0,"writingEn":"Write your favourite day and your birthday month.","writingTh":"เขียนวันที่คุณชอบที่สุดและเดือนเกิดของคุณ","challenge":"My birthday is in June, but our school trip is on a Friday in December."},{"id":7,"title":"Daily Routines","thaiTitle":"กิจวัตรประจำวัน","words":["wake up","brush","breakfast","study","dinner","sleep"],"sentences":["I wake up at six.","I have breakfast at seven.","I go to bed at nine."],"thai":["ฉันตื่นนอนตอนหกโมง","ฉันกินอาหารเช้าตอนเจ็ดโมง","ฉันเข้านอนตอนสามทุ่ม"],"icon":"⏰","thaiWords":["ตื่นนอน","แปรงฟัน","อาหารเช้า","เรียนหรืออ่านหนังสือ","อาหารเย็น","นอนหลับ"],"tipEn":"Use “at” with times: at six, at seven thirty.","tipTh":"ใช้ “at” กับเวลา เช่น at six, at seven thirty","dialogue":[["A","What time do you wake up?"],["B","I wake up at six."],["A","What do you do after breakfast?"],["B","I brush my teeth and go to school."]],"dialogueTh":"คุยเรื่องเวลาตื่นนอนและกิจวัตรหลังอาหารเช้า","reading":"Kanya wakes up at six every morning. She brushes her teeth and has breakfast with her family. She goes to school at seven thirty. After school, she studies English and helps her mother. The family has dinner at six thirty. Kanya reads a short story, then she goes to bed at nine. She sleeps well.","readingTh":"กัญญาตื่นนอนตอนหกโมงทุกเช้า เธอแปรงฟันและกินอาหารเช้ากับครอบครัว เธอไปโรงเรียนตอนเจ็ดโมงครึ่ง หลังเลิกเรียน เธอเรียนภาษาอังกฤษและช่วยแม่ ครอบครัวกินอาหารเย็นตอนหกโมงครึ่ง กัญญาอ่านเรื่องสั้น แล้วเข้านอนตอนสามทุ่ม เธอนอนหลับสบาย","readingQuestion":"What time does Kanya go to school?","readingChoices":["At seven thirty","At six","At nine"],"readingAnswer":0,"writingEn":"Write your morning routine in four sentences.","writingTh":"เขียนกิจวัตรตอนเช้าของคุณสี่ประโยค","challenge":"I study for thirty minutes after dinner, then I go to bed at nine thirty."},{"id":8,"title":"Food and Drinks","thaiTitle":"อาหารและเครื่องดื่ม","words":["rice","bread","water","milk","fruit","vegetables"],"sentences":["I like rice.","Would you like some water?","I eat fruit every day."],"thai":["ฉันชอบข้าว","คุณต้องการน้ำไหม","ฉันกินผลไม้ทุกวัน"],"icon":"🍚","thaiWords":["ข้าว","ขนมปัง","น้ำ","นม","ผลไม้","ผัก"],"tipEn":"Say “some water” and “some rice” for food and drinks.","tipTh":"ใช้ “some water” และ “some rice” กับอาหารและเครื่องดื่ม","dialogue":[["A","Would you like some rice?"],["B","Yes, please. I like rice and vegetables."],["A","Do you want milk or water?"],["B","Water, please. Thank you."]],"dialogueTh":"เสนอข้าว ผัก นม และน้ำให้เพื่อน","reading":"At lunch, Ton eats rice, chicken, and vegetables. He drinks water because the day is hot. His sister has bread, milk, and fruit. She gives Ton a banana, and he gives her some rice. Their mother is happy because they eat healthy food and share with each other at the table.","readingTh":"ตอนอาหารกลางวัน ต้นกินข้าว ไก่ และผัก เขาดื่มน้ำเพราะอากาศร้อน น้องสาวของเขากินขนมปัง นม และผลไม้ เธอให้กล้วยแก่ต้น และเขาให้ข้าวแก่เธอบ้าง แม่ของพวกเขาดีใจเพราะพวกเขากินอาหารที่ดีต่อสุขภาพและแบ่งปันกันที่โต๊ะอาหาร","readingQuestion":"Why does Ton drink water?","readingChoices":["He does not like milk.","The day is hot.","His sister gives it to him."],"readingAnswer":1,"writingEn":"Write your favourite lunch and one healthy drink.","writingTh":"เขียนอาหารกลางวันที่คุณชอบและเครื่องดื่มที่ดีต่อสุขภาพหนึ่งอย่าง","challenge":"I usually eat rice and vegetables for lunch, but sometimes I have bread and fruit."},{"id":9,"title":"Animals","thaiTitle":"สัตว์","words":["dog","cat","bird","cow","elephant","fish"],"sentences":["A bird can fly.","The cow is big.","I have a small cat."],"thai":["นกบินได้","วัวตัวใหญ่","ฉันมีแมวตัวเล็ก"],"icon":"🐘","thaiWords":["สุนัข","แมว","นก","วัว","ช้าง","ปลา"],"tipEn":"Use “can” for animal abilities: “A bird can fly.”","tipTh":"ใช้ “can” บอกความสามารถของสัตว์ เช่น “A bird can fly”","dialogue":[["A","Do you have a pet?"],["B","Yes, I have a small dog."],["A","Can your dog swim?"],["B","Yes, but my cat does not like water."]],"dialogueTh":"คุยเรื่องสัตว์เลี้ยงและความสามารถของมัน","reading":"At the farm, Dao sees cows, birds, and a big elephant. The elephant is strong and kind. A small cat sleeps near the house, and a dog runs in the garden. In the pond, orange fish swim under the water. Dao takes a photo because she wants to show the animals to her class.","readingTh":"ที่ฟาร์ม ดาวเห็นวัว นก และช้างตัวใหญ่ ช้างแข็งแรงและใจดี แมวตัวเล็กนอนใกล้บ้าน และสุนัขวิ่งในสวน ในบ่อ ปลาสีส้มว่ายอยู่ใต้น้ำ ดาวถ่ายรูปเพราะเธออยากแสดงสัตว์ต่าง ๆ ให้เพื่อนในห้องดู","readingQuestion":"Where are the orange fish?","readingChoices":["In the garden","Near the house","In the pond"],"readingAnswer":2,"writingEn":"Write about one animal: its colour, size, and ability.","writingTh":"เขียนเกี่ยวกับสัตว์หนึ่งตัว: สี ขนาด และความสามารถของมัน","challenge":"Elephants are strong and intelligent, but they need a lot of food and water."},{"id":10,"title":"My Home","thaiTitle":"บ้านของฉัน","words":["house","kitchen","bedroom","bathroom","garden","living room"],"sentences":["The kitchen is clean.","My bedroom is upstairs.","There is a garden."],"thai":["ห้องครัวสะอาด","ห้องนอนของฉันอยู่ชั้นบน","มีสวนหนึ่งแห่ง"],"icon":"🏠","thaiWords":["บ้าน","ห้องครัว","ห้องนอน","ห้องน้ำ","สวน","ห้องนั่งเล่น"],"tipEn":"Use “There is a…” to say a room is in your home.","tipTh":"ใช้ “There is a…” เพื่อบอกว่ามีห้องนั้นอยู่ในบ้าน","dialogue":[["A","Is your bedroom upstairs?"],["B","Yes, it is next to the bathroom."],["A","Where do you watch TV?"],["B","In the living room with my family."]],"dialogueTh":"คุยเรื่องห้องนอน ห้องน้ำ และห้องนั่งเล่น","reading":"Chai lives in a small house near his school. There is a kitchen, a living room, and two bedrooms. His bedroom is upstairs, next to the bathroom. In the evening, his family sits in the living room and talks about the day. Chai helps his father water the plants in the garden before dinner.","readingTh":"ชัยอาศัยอยู่ในบ้านหลังเล็กใกล้โรงเรียน มีห้องครัว ห้องนั่งเล่น และห้องนอนสองห้อง ห้องนอนของเขาอยู่ชั้นบน ติดกับห้องน้ำ ในตอนเย็น ครอบครัวนั่งในห้องนั่งเล่นและคุยกันเรื่องต่าง ๆ ในวันนั้น ชัยช่วยพ่อรดน้ำต้นไม้ในสวนก่อนอาหารเย็น","readingQuestion":"Where is Chai’s bedroom?","readingChoices":["Next to the kitchen","In the garden","Upstairs"],"readingAnswer":2,"writingEn":"Write four rooms in your home and one thing in each room.","writingTh":"เขียนห้องสี่ห้องในบ้านของคุณและของหนึ่งอย่างในแต่ละห้อง","challenge":"Our living room is small, but it is comfortable and full of family photos."},{"id":11,"title":"Weather and Seasons","thaiTitle":"สภาพอากาศและฤดูกาล","words":["sunny","rainy","cloudy","windy","hot","cold"],"sentences":["It is sunny today.","Take an umbrella. It is rainy.","The weather is hot."],"thai":["วันนี้แดดออก","เอาร่มไปด้วย ฝนกำลังตก","อากาศร้อน"],"icon":"🌦️","thaiWords":["แดดออก","ฝนตก","มีเมฆมาก","ลมแรง","ร้อน","หนาวหรือเย็น"],"tipEn":"Start weather sentences with “It is…”: It is sunny.","tipTh":"เริ่มประโยคเกี่ยวกับอากาศด้วย “It is…” เช่น It is sunny","dialogue":[["A","What is the weather like today?"],["B","It is cloudy and windy."],["A","Is it cold?"],["B","No, it is warm, but rain is coming."]],"dialogueTh":"คุยเรื่องอากาศที่มีเมฆ ลม และฝนกำลังจะตก","reading":"In the morning, the sky is cloudy and the wind is strong. Nok takes an umbrella to school. At lunch, it is rainy, so the students eat inside. In the afternoon, the sun comes out and the weather is hot again. Nok plays outside with her friends, but she drinks a lot of water.","readingTh":"ในตอนเช้า ท้องฟ้ามีเมฆมากและลมแรง นกนำร่มไปโรงเรียน ตอนอาหารกลางวันฝนตก นักเรียนจึงกินข้าวข้างใน ในตอนบ่าย ดวงอาทิตย์ออกมาและอากาศร้อนอีกครั้ง นกเล่นข้างนอกกับเพื่อน ๆ แต่เธอดื่มน้ำมาก","readingQuestion":"Why do the students eat inside at lunch?","readingChoices":["It is rainy.","It is cold.","The sun is hot."],"readingAnswer":0,"writingEn":"Write today’s weather and what you wear.","writingTh":"เขียนอากาศวันนี้และเสื้อผ้าที่คุณใส่","challenge":"It was sunny this morning, but now it is cloudy and the wind is getting stronger."},{"id":12,"title":"Clothes","thaiTitle":"เสื้อผ้า","words":["shirt","trousers","dress","shoes","hat","jacket"],"sentences":["I am wearing a blue shirt.","These shoes are new.","Put on your jacket."],"thai":["ฉันกำลังสวมเสื้อสีฟ้า","รองเท้าคู่นี้ใหม่","สวมเสื้อแจ็กเก็ตของคุณ"],"icon":"👕","thaiWords":["เสื้อเชิ้ต","กางเกงขายาว","ชุดเดรส","รองเท้า","หมวก","เสื้อแจ็กเกต"],"tipEn":"Use “wearing” for clothes on your body now.","tipTh":"ใช้ “wearing” สำหรับเสื้อผ้าที่กำลังสวมอยู่ตอนนี้","dialogue":[["A","What are you wearing today?"],["B","I am wearing a white shirt and black trousers."],["A","Are those new shoes?"],["B","Yes. They are comfortable for school."]],"dialogueTh":"คุยเรื่องเสื้อ กางเกง และรองเท้าใหม่","reading":"On Saturday, May goes to the market with her mother. She wears a blue dress and white shoes. Her brother wears a green shirt, long trousers, and a hat. It starts to rain, so May puts on her jacket. At home, she puts her wet shoes near the door to dry.","readingTh":"ในวันเสาร์ เมย์ไปตลาดกับแม่ เธอสวมชุดเดรสสีน้ำเงินและรองเท้าสีขาว น้องชายของเธอสวมเสื้อสีเขียว กางเกงขายาว และหมวก ฝนเริ่มตก เมย์จึงสวมเสื้อแจ็กเกต เมื่อถึงบ้าน เธอวางรองเท้าที่เปียกไว้ใกล้ประตูเพื่อให้แห้ง","readingQuestion":"Why does May put on her jacket?","readingChoices":["It is sunny.","It starts to rain.","Her dress is new."],"readingAnswer":1,"writingEn":"Describe the clothes you are wearing today.","writingTh":"บรรยายเสื้อผ้าที่คุณกำลังสวมวันนี้","challenge":"I am wearing comfortable shoes because we are going to walk around the market."},{"id":13,"title":"Places in Town","thaiTitle":"สถานที่ในเมือง","words":["school","hospital","market","bank","park","library"],"sentences":["The library is near the park.","I go to the market.","Where is the hospital?"],"thai":["ห้องสมุดอยู่ใกล้สวนสาธารณะ","ฉันไปตลาด","โรงพยาบาลอยู่ที่ไหน"],"icon":"🏙️","thaiWords":["โรงเรียน","โรงพยาบาล","ตลาด","ธนาคาร","สวนสาธารณะ","ห้องสมุด"],"tipEn":"Use “near” and “next to” to say where places are.","tipTh":"ใช้ “near” และ “next to” บอกว่าสถานที่อยู่ที่ไหน","dialogue":[["A","Where is the library?"],["B","It is near the park, next to the school."],["A","Is the hospital far from here?"],["B","No, it is behind the market."]],"dialogueTh":"บอกทางไปห้องสมุดและโรงพยาบาล","reading":"In Lek’s town, the school is next to a small park. The library is across from the school, so students can read after class. The market is busy in the morning. The bank is near the market, and the hospital is behind it. Lek likes his town because every place is close to his home.","readingTh":"ในเมืองของเล็ก โรงเรียนอยู่ติดกับสวนสาธารณะเล็ก ๆ ห้องสมุดอยู่ตรงข้ามโรงเรียน นักเรียนจึงอ่านหนังสือหลังเลิกเรียนได้ ตลาดคึกคักในตอนเช้า ธนาคารอยู่ใกล้ตลาด และโรงพยาบาลอยู่ด้านหลังตลาด เล็กชอบเมืองของเขาเพราะทุกสถานที่อยู่ใกล้บ้าน","readingQuestion":"Where is the library?","readingChoices":["Across from the school","Behind the hospital","Inside the market"],"readingAnswer":0,"writingEn":"Write three places near your home.","writingTh":"เขียนสถานที่สามแห่งที่อยู่ใกล้บ้านของคุณ","challenge":"The library is a quiet place where students can read and do their homework."},{"id":14,"title":"Getting Around","thaiTitle":"การเดินทาง","words":["bus","train","bicycle","car","ticket","station"],"sentences":["I go to school by bus.","Where is the station?","I need one ticket."],"thai":["ฉันไปโรงเรียนโดยรถประจำทาง","สถานีอยู่ที่ไหน","ฉันต้องการตั๋วหนึ่งใบ"],"icon":"🚌","thaiWords":["รถเมล์","รถไฟ","จักรยาน","รถยนต์","ตั๋ว","สถานี"],"tipEn":"Say “by bus,” “by train,” and “by car,” but “on foot.”","tipTh":"พูดว่า “by bus”, “by train”, “by car” แต่ใช้ “on foot” สำหรับการเดิน","dialogue":[["A","How do you go to school?"],["B","I go by bus."],["A","Where do you buy your ticket?"],["B","At the station, near my house."]],"dialogueTh":"คุยเรื่องการเดินทางไปโรงเรียนและการซื้อตั๋ว","reading":"Win lives far from his school. Every morning, he rides his bicycle to the station and takes a bus. Sometimes his father drives him by car when it rains. On Saturday, Win takes a train to visit his grandmother. He buys his ticket early and sits near the window to look at the fields.","readingTh":"วินอาศัยอยู่ไกลจากโรงเรียน ทุกเช้าเขาขี่จักรยานไปสถานีและขึ้นรถเมล์ บางครั้งพ่อขับรถไปส่งเขาเมื่อฝนตก ในวันเสาร์ วินขึ้นรถไฟไปเยี่ยมย่า เขาซื้อตั๋วแต่เช้าและนั่งใกล้หน้าต่างเพื่อมองดูทุ่งนา","readingQuestion":"How does Win usually go to school?","readingChoices":["By bicycle and bus","By train only","On foot"],"readingAnswer":0,"writingEn":"Write how you go to school and how long it takes.","writingTh":"เขียนว่าคุณไปโรงเรียนอย่างไรและใช้เวลานานเท่าไร","challenge":"I ride my bicycle to the station, then I take the bus to school."},{"id":15,"title":"Hobbies and Free Time","thaiTitle":"งานอดิเรกและเวลาว่าง","words":["read","draw","swim","dance","football","music"],"sentences":["I like reading.","She plays football.","We listen to music."],"thai":["ฉันชอบอ่านหนังสือ","เธอเล่นฟุตบอล","พวกเราฟังเพลง"],"icon":"⚽","thaiWords":["อ่าน","วาดรูป","ว่ายน้ำ","เต้น","ฟุตบอล","ดนตรี"],"tipEn":"After “like,” use -ing: I like reading and swimming.","tipTh":"หลังคำว่า “like” ใช้คำกริยาเติม -ing เช่น I like reading and swimming","dialogue":[["A","What do you like doing after school?"],["B","I like drawing and listening to music."],["A","Do you play football?"],["B","Yes, I play with my friends on Friday."]],"dialogueTh":"คุยเรื่องงานอดิเรกหลังเลิกเรียน","reading":"After school, Aom reads story books and draws animals. Her brother likes football and plays at the park every Friday. On Sunday, they swim with their cousins. In the evening, Aom listens to music and dances in the living room. She is tired, but she feels happy because she has fun with her family.","readingTh":"หลังเลิกเรียน ออมอ่านหนังสือนิทานและวาดรูปสัตว์ น้องชายของเธอชอบฟุตบอลและเล่นที่สวนสาธารณะทุกวันศุกร์ ในวันอาทิตย์ พวกเขาว่ายน้ำกับลูกพี่ลูกน้อง ในตอนเย็น ออมฟังดนตรีและเต้นในห้องนั่งเล่น เธอเหนื่อย แต่รู้สึกมีความสุขเพราะได้สนุกกับครอบครัว","readingQuestion":"What does Aom’s brother do every Friday?","readingChoices":["He swims.","He draws animals.","He plays football."],"readingAnswer":2,"writingEn":"Write two hobbies you like and one hobby you want to try.","writingTh":"เขียนงานอดิเรกสองอย่างที่คุณชอบและหนึ่งอย่างที่คุณอยากลอง","challenge":"I enjoy reading in my free time because stories help me learn new English words."},{"id":16,"title":"Describing People","thaiTitle":"การบรรยายลักษณะคน","words":["tall","short","kind","funny","friendly","young"],"sentences":["My friend is kind.","He is tall.","Our teacher is friendly."],"thai":["เพื่อนของฉันใจดี","เขาสูง","คุณครูของเราเป็นมิตร"],"icon":"😊","thaiWords":["สูง","เตี้ยหรือสั้น","ใจดี","ตลก","เป็นมิตร","อายุน้อย"],"tipEn":"Use “He is…” or “She is…” before describing words.","tipTh":"ใช้ “He is…” หรือ “She is…” ก่อนคำบรรยายลักษณะ","dialogue":[["A","What is your new friend like?"],["B","She is friendly and funny."],["A","Is she tall?"],["B","No, she is short, but she is very kind."]],"dialogueTh":"บรรยายเพื่อนใหม่ว่าเป็นมิตร ตลก และใจดี","reading":"Krit has two good friends. Beam is tall and funny, so he makes everyone laugh. Sara is short, kind, and friendly. She helps new students find their classrooms. Their teacher is young and patient. Krit likes working with his friends because they listen to each other and finish their homework together.","readingTh":"กฤตมีเพื่อนสนิทสองคน บีมตัวสูงและตลก เขาจึงทำให้ทุกคนหัวเราะ ซาราตัวเตี้ย ใจดี และเป็นมิตร เธอช่วยนักเรียนใหม่หาห้องเรียน ครูของพวกเขาอายุน้อยและอดทน กฤตชอบทำงานกับเพื่อน ๆ เพราะพวกเขาฟังกันและทำการบ้านด้วยกันจนเสร็จ","readingQuestion":"How does Sara help new students?","readingChoices":["She makes them laugh.","She helps them find their classrooms.","She gives them homework."],"readingAnswer":1,"writingEn":"Describe a friend with three kind words.","writingTh":"บรรยายเพื่อนหนึ่งคนด้วยคำดี ๆ สามคำ","challenge":"My best friend is friendly and helpful, so new students feel welcome in our class."},{"id":17,"title":"Can and Can't","thaiTitle":"สามารถและไม่สามารถ","words":["can","can't","swim","cook","sing","ride"],"sentences":["I can swim.","She can't drive.","Can you speak English?"],"thai":["ฉันว่ายน้ำได้","เธอขับรถไม่เป็น","คุณพูดภาษาอังกฤษได้ไหม"],"icon":"💪","thaiWords":["สามารถหรือทำได้","ไม่สามารถหรือทำไม่ได้","ว่ายน้ำ","ทำอาหาร","ร้องเพลง","ขี่"],"tipEn":"After “can,” use the base verb: can swim, can cook.","tipTh":"หลังคำว่า “can” ใช้คำกริยารูปพื้นฐาน เช่น can swim, can cook","dialogue":[["A","Can you ride a bicycle?"],["B","Yes, I can. Can you swim?"],["A","I can swim a little, but I can’t sing well."],["B","I can cook rice. I can teach you."]],"dialogueTh":"ถามว่าขี่จักรยาน ว่ายน้ำ ร้องเพลง และทำอาหารได้หรือไม่","reading":"Nicha can swim and ride a bicycle. She can cook rice and eggs, but she can’t make soup yet. Her brother can sing and play the guitar. He can’t swim very well, so Nicha teaches him at the pool. They practise every Sunday and help each other learn new skills.","readingTh":"ณิชาสามารถว่ายน้ำและขี่จักรยานได้ เธอหุงข้าวและทำไข่ได้ แต่ยังทำซุปไม่ได้ น้องชายของเธอร้องเพลงและเล่นกีตาร์ได้ เขาว่ายน้ำไม่เก่งนัก ณิชาจึงสอนเขาที่สระว่ายน้ำ พวกเขาฝึกทุกวันอาทิตย์และช่วยกันเรียนรู้ทักษะใหม่ ๆ","readingQuestion":"What can Nicha’s brother do?","readingChoices":["Cook soup","Sing and play the guitar","Swim very well"],"readingAnswer":1,"writingEn":"Write two things you can do and one thing you can’t do yet.","writingTh":"เขียนสองสิ่งที่คุณทำได้และหนึ่งสิ่งที่คุณยังทำไม่ได้","challenge":"I can speak a little English now, and I want to practise so I can speak more confidently."},{"id":18,"title":"There Is / There Are","thaiTitle":"มี / มีหลายสิ่ง","words":["there is","there are","some","any","many","few"],"sentences":["There is a cat under the table.","There are three windows.","Are there any apples?"],"thai":["มีแมวอยู่ใต้โต๊ะ","มีหน้าต่างสามบาน","มีแอปเปิลบ้างไหม"],"icon":"🧺","thaiWords":["มี (สิ่งเดียว)","มี (หลายสิ่ง)","บางหรือบ้าง","บ้างหรือใด ๆ","มากหรือหลาย","น้อยหรือไม่กี่"],"tipEn":"Use “there is” for one thing and “there are” for many things.","tipTh":"ใช้ “there is” กับสิ่งเดียว และ “there are” กับหลายสิ่ง","dialogue":[["A","Are there any apples in the kitchen?"],["B","Yes, there are some apples on the table."],["A","Is there any milk?"],["B","There is a little milk in the fridge."]],"dialogueTh":"ถามว่ามีแอปเปิลและนมในครัวหรือไม่","reading":"In the classroom, there is a big board and there are many desks. There are some books on the teacher’s table, but there are only a few pencils. Are there any students near the window? Yes, there are three students there. The teacher asks them to share the pencils with their friends.","readingTh":"ในห้องเรียน มีกระดานใหญ่หนึ่งแผ่นและโต๊ะนักเรียนจำนวนมาก มีหนังสือบางเล่มบนโต๊ะครู แต่มีดินสอเพียงไม่กี่แท่ง มีนักเรียนอยู่ใกล้หน้าต่างหรือไม่ มีนักเรียนสามคนอยู่ที่นั่น ครูขอให้พวกเขาแบ่งดินสอให้เพื่อน ๆ","readingQuestion":"How many students are near the window?","readingChoices":["A few","Three","Many"],"readingAnswer":1,"writingEn":"Look around and write two “there is” and two “there are” sentences.","writingTh":"มองรอบตัวและเขียนประโยค “there is” สองประโยคกับ “there are” สองประโยค","challenge":"There are many books in our library, but there are only a few English story books."},{"id":19,"title":"Present Simple","thaiTitle":"ปัจจุบันกาลธรรมดา","words":["usually","always","sometimes","never","every day","often"],"sentences":["I usually walk to school.","He always helps his mother.","We study English every day."],"thai":["ปกติฉันเดินไปโรงเรียน","เขาช่วยแม่เสมอ","พวกเราเรียนภาษาอังกฤษทุกวัน"],"icon":"🔁","thaiWords":["โดยปกติ","เสมอ","บางครั้ง","ไม่เคย","ทุกวัน","บ่อย"],"tipEn":"Add -s for he/she: He walks. She studies.","tipTh":"เติม -s เมื่อประธานเป็น he หรือ she เช่น He walks, She studies","dialogue":[["A","Do you walk to school every day?"],["B","I usually walk, but sometimes I take the bus."],["A","Does your sister walk too?"],["B","She always walks with her friends."]],"dialogueTh":"คุยเรื่องการเดินไปโรงเรียนและกิจวัตรประจำ","reading":"Pla usually gets up early and walks to school. She always does her homework after dinner. Sometimes she reads English stories, and she often practises new words with her sister. She never watches TV in the morning. Every day, she helps her mother and feeds the cat before she goes to bed.","readingTh":"ปลาโดยปกติตื่นเช้าและเดินไปโรงเรียน เธอทำการบ้านหลังอาหารเย็นเสมอ บางครั้งเธออ่านเรื่องภาษาอังกฤษ และเธอมักฝึกคำศัพท์ใหม่กับพี่สาว เธอไม่เคยดูโทรทัศน์ในตอนเช้า ทุกวันเธอช่วยแม่และให้อาหารแมวก่อนเข้านอน","readingQuestion":"When does Pla always do her homework?","readingChoices":["In the morning","After dinner","Before school"],"readingAnswer":1,"writingEn":"Write four daily habits using usually, always, sometimes, and never.","writingTh":"เขียนกิจวัตรสี่อย่างโดยใช้ usually, always, sometimes และ never","challenge":"I usually practise English after dinner because it helps me remember new words."},{"id":20,"title":"Asking Questions","thaiTitle":"การตั้งคำถาม","words":["who","what","where","when","why","how"],"sentences":["Where do you live?","What time is it?","Why are you happy?"],"thai":["คุณอาศัยอยู่ที่ไหน","ตอนนี้กี่โมง","ทำไมคุณมีความสุข"],"icon":"❓","thaiWords":["ใคร","อะไร","ที่ไหน","เมื่อไร","ทำไม","อย่างไร"],"tipEn":"Start questions with Who, What, Where, When, Why, or How.","tipTh":"เริ่มคำถามด้วย Who, What, Where, When, Why หรือ How","dialogue":[["A","Where do you live?"],["B","I live near the school."],["A","How do you come here?"],["B","I walk with my sister every morning."]],"dialogueTh":"ถามว่าอาศัยอยู่ที่ไหนและเดินทางมาอย่างไร","reading":"A new student joins the class today. The teacher asks, “What is your name?” and “Where do you live?” The student answers politely. Then the class asks, “When is your birthday?” and “Why do you like English?” Everyone listens carefully. At break time, the new student smiles and plays with her classmates.","readingTh":"วันนี้มีนักเรียนใหม่เข้ามาในห้อง ครูถามว่า “คุณชื่ออะไร” และ “คุณอาศัยอยู่ที่ไหน” นักเรียนตอบอย่างสุภาพ จากนั้นเพื่อนในห้องถามว่า “วันเกิดของคุณเมื่อไร” และ “ทำไมคุณชอบภาษาอังกฤษ” ทุกคนฟังอย่างตั้งใจ ในช่วงพัก นักเรียนใหม่ยิ้มและเล่นกับเพื่อนร่วมชั้น","readingQuestion":"What does the class ask the new student?","readingChoices":["How old she is","When her birthday is","Where her bag is"],"readingAnswer":1,"writingEn":"Write five questions to ask a new friend.","writingTh":"เขียนคำถามห้าข้อเพื่อถามเพื่อนใหม่","challenge":"Why do you want to learn English, and how do you practise it at home?"}];
+const CHAPTERS = [
+  {title:"Chapter 1 · Me & School", th:"ตัวฉันและโรงเรียน", from:1,to:5},
+  {title:"Chapter 2 · My Day", th:"ชีวิตประจำวันของฉัน", from:6,to:10},
+  {title:"Chapter 3 · Around Town", th:"รอบเมือง", from:11,to:15},
+  {title:"Chapter 4 · Speak Better", th:"พูดให้ดีขึ้น", from:16,to:20}
+];
+const KEY="brightpath_v3";
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const defaultState=()=>({name:"",xp:0,showThai:true,completed:{},best:{},wordsSeen:{},mistakes:[],quizRight:0,quizTotal:0,lastStudy:"",streak:0,daily:{date:todayKey(),words:0,speak:0,quiz:0,write:0},assignmentDone:{},rewarded:{}});
+let state=loadState();
+let currentLesson=1,currentStep=0,flashIndex=0,flashFlipped=false,quiz=null,quizIndex=0,quizScore=0,quizAnswered=false,orderAnswer=[],reviewIndex=0,reviewAnswered=false;
+let assignment=parseAssignment();
+
+function loadState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(saved) return {...defaultState(),...saved,daily:{...defaultState().daily,...(saved.daily||{})}};
+  }catch(e){}
+  const s=defaultState();
+  try{
+    const old=JSON.parse(localStorage.getItem("brightpath_v2")||localStorage.getItem("brightpath_v1")||"null");
+    if(old&&Array.isArray(old.completed)) old.completed.filter(id=>id>=1&&id<=20).forEach(id=>{s.completed[id]=true;s.best[id]=60});
+    if(old&&old.stars) s.xp=old.stars*50;
+  }catch(e){}
+  return s;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderHeader()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function lesson(id){return LESSONS.find(l=>l.id===Number(id))||LESSONS[0]}
+function thaiText(text){return state.showThai?`<span data-thai>${esc(text)}</span>`:""}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function addXP(n,reason){
+  state.xp+=n;touchStudy();save();
+  if(reason) toast(`+${n} XP · ${reason}`);
+}
+function rewardOnce(key,n,reason){
+  state.rewarded=state.rewarded||{};
+  if(state.rewarded[key])return false;
+  state.rewarded[key]=true;addXP(n,reason);return true;
+}
+function touchStudy(){
+  const today=todayKey();
+  if(state.daily.date!==today) state.daily={date:today,words:0,speak:0,quiz:0,write:0};
+  if(state.lastStudy!==today){
+    const y=new Date();y.setDate(y.getDate()-1);
+    const yKey=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');state.streak=state.lastStudy===yKey?state.streak+1:1;
+    state.lastStudy=today;
+  }
+}
+function renderHeader(){
+  document.getElementById("xpTop").textContent=state.xp;
+  document.getElementById("streakTop").textContent=state.streak;
+  const b=document.getElementById("thaiToggle");
+  b.textContent=state.showThai?"ไทย ON":"ไทย OFF";b.setAttribute("aria-pressed",state.showThai);
+  document.querySelectorAll("[data-thai]").forEach(el=>el.style.display=state.showThai?"":"none");
+}
+function toggleThai(){state.showThai=!state.showThai;save();renderAll()}
+function showViewBase(name){
+  document.getElementById("assignmentBanner").style.display=name==="home"?"":"none";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===name||(name==="lesson"&&b.dataset.nav==="lessons")));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="home") renderHome();
+  if(name==="lessons") renderLessons();
+  if(name==="review") renderReview();
+  if(name==="teacher") renderTeacher();
+}
+function starsFor(id){const b=state.best[id]||0;return b>=90?3:b>=70?2:b>0||state.completed[id]?1:0}
+function starText(id){const s=starsFor(id);return "★".repeat(s)+"☆".repeat(3-s)}
+function nextLessonId(){const l=LESSONS.find(l=>!state.completed[l.id]);return l?l.id:20}
+function continueLesson(){openLesson(assignment?.lesson||nextLessonId())}
+function saveName(){state.name=document.getElementById("studentName").value.trim();save();toast(state.name?`Hello, ${state.name}! 👋`:"Name cleared");renderHome()}
+function renderHomeBase(){
+  document.getElementById("studentName").value=state.name||"";
+  const done=Object.keys(state.completed).length;
+  const stars=LESSONS.reduce((a,l)=>a+starsFor(l.id),0);
+  document.getElementById("statLessons").textContent=done+"/20";
+  document.getElementById("statStars").textContent=stars+"/60";
+  document.getElementById("statWords").textContent=Object.keys(state.wordsSeen).length;
+  document.getElementById("statAccuracy").textContent=state.quizTotal?Math.round(state.quizRight/state.quizTotal*100)+"%":"—";
+  document.getElementById("continueBtn").textContent=assignment?"▶ Start my homework":done?"▶ Continue my quest":"▶ Start Lesson 1";
+  if(state.daily.date!==todayKey()){state.daily={date:todayKey(),words:0,speak:0,quiz:0,write:0};save()}
+  const missions=[
+    {icon:"🃏",label:"Learn 6 words",th:"เรียนคำศัพท์ 6 คำ",value:Math.min(state.daily.words,6),goal:6},
+    {icon:"🎙️",label:"Speak 3 sentences",th:"พูด 3 ประโยค",value:Math.min(state.daily.speak,3),goal:3},
+    {icon:"🎮",label:"Finish 1 quiz",th:"ทำแบบทดสอบ 1 ชุด",value:Math.min(state.daily.quiz,1),goal:1}
+  ];
+  document.getElementById("dailyMission").innerHTML=missions.map(m=>`
+    <div class="mission"><div class="check ${m.value>=m.goal?"done":""}">${m.value>=m.goal?"✓":m.icon}</div>
+    <div><b>${m.label}</b><div class="muted small">${thaiText(m.th)}</div></div><b>${m.value}/${m.goal}</b></div>`).join("");
+  const pct=missions.reduce((a,m)=>a+m.value/m.goal,0)/missions.length*100;
+  document.getElementById("dailyBar").style.width=pct+"%";
+  const l=lesson(assignment?.lesson||nextLessonId());
+  document.getElementById("nextLesson").innerHTML=lessonCard(l,true);
+  renderHeader();
+}
+function lessonCard(l,wide=false){
+  const done=state.completed[l.id];
+  return `<button class="lesson-card" style="${wide?"width:100%;min-height:0":""}" onclick="openLesson(${l.id})" aria-label="Open lesson ${l.id}: ${esc(l.title)}">
+    <div class="icon">${l.icon}</div><h3>${l.id}. ${esc(l.title)}</h3><p>${thaiText(l.thaiTitle)}</p>
+    <div class="meta"><span>${done?"✅ Completed":"6 words · quiz · speaking"}</span><span class="stars">${starText(l.id)}</span></div>
+  </button>`;
+}
+function renderLessons(){
+  const q=(document.getElementById("lessonSearch").value||"").toLowerCase();
+  const f=document.getElementById("lessonFilter").value;
+  let html="";
+  CHAPTERS.forEach(ch=>{
+    const items=LESSONS.filter(l=>l.id>=ch.from&&l.id<=ch.to)
+      .filter(l=>!q||(l.title+" "+l.thaiTitle+" "+l.words.join(" ")).toLowerCase().includes(q))
+      .filter(l=>f==="all"||(f==="done"&&state.completed[l.id])||(f==="todo"&&!state.completed[l.id]));
+    if(!items.length) return;
+    html+=`<h3 class="chapter">${ch.title} <span class="muted small">${thaiText(ch.th)}</span></h3><div class="lesson-grid">${items.map(l=>lessonCard(l)).join("")}</div>`;
+  });
+  document.getElementById("lessonMap").innerHTML=html||`<div class="card empty"><div class="big">🔎</div><p>No lesson found. Try another word.</p></div>`;
+  renderHeader();
+}
+
+function openLesson(id){
+  currentLesson=Number(id);currentStep=0;flashIndex=0;flashFlipped=false;quiz=null;
+  showView("lesson");renderLesson();
+}
+function stepName(i){return ["🃏 Words","🎙️ Speak","📖 Read","🕹️ Play","🎮 Quiz","✍️ Write"][i]}
+function renderLesson(){
+  const l=lesson(currentLesson);
+  const steps=[0,1,2,3,4,5].map(i=>`<button class="step ${i===currentStep?"active":""}" onclick="goStep(${i})">${stepName(i)}</button>`).join("");
+  document.getElementById("lessonRoot").innerHTML=`
+    <div class="lesson-hero"><div class="bigicon">${l.icon}</div>
+      <span class="eyebrow">LESSON ${l.id} OF 20 ${state.completed[l.id]?"· ✅ COMPLETED":""}</span>
+      <h1>${esc(l.title)}</h1><p>${thaiText(l.thaiTitle)} · <span class="stars">${starText(l.id)}</span></p>
+    </div>
+    <div class="stepper">${steps}</div>
+    <div id="stepRoot"></div>
+    <div class="toolbar" style="justify-content:space-between;margin-top:16px">
+      <button class="btn ghost" onclick="showView('lessons')">← Lesson map</button>
+      <div class="toolbar">
+        ${currentStep>0?`<button class="btn soft" onclick="goStep(${currentStep-1})">← Back</button>`:""}
+        ${currentStep<5?`<button class="btn" onclick="goStep(${currentStep+1})">Next: ${stepName(currentStep+1)} →</button>`:""}
+      </div>
+    </div>`;
+  renderStep();renderHeader();
+}
+function goStep(i){currentStep=i;if(i===4&&!quiz) startQuiz();renderLesson()}
+function renderStep(){
+  const l=lesson(currentLesson),root=document.getElementById("stepRoot");
+  if(currentStep===0) root.innerHTML=wordsStep(l);
+  if(currentStep===1) root.innerHTML=speakStep(l);
+  if(currentStep===2) root.innerHTML=readStep(l);
+  if(currentStep===3) root.innerHTML=playStep(l);
+  if(currentStep===4) root.innerHTML=quizStep(l);
+  if(currentStep===5) root.innerHTML=writeStep(l);
+}
+function personalise(s){
+  if(!s.includes("____")) return s;
+  return s.replace("____",state.name||"____");
+}
+function wordsStep(l){
+  const w=l.words[flashIndex],th=l.thaiWords[flashIndex];
+  return `<div class="flash-wrap">
+    <div>
+      <button class="flashcard" style="width:100%" onclick="flipCard()" aria-label="Flashcard. Tap to flip.">
+        <div class="emoji">${l.icon}</div>
+        ${flashFlipped
+          ?`<div class="thaiword">${esc(th)}</div><div class="word" style="font-size:34px">${esc(w)}</div><p class="muted">Tap to see English again</p>`
+          :`<div class="word">${esc(w)}</div><p class="muted">Tap the card to see Thai · <span data-thai>แตะการ์ดเพื่อดูภาษาไทย</span></p>`}
+      </button>
+      <div class="toolbar" style="justify-content:center;margin-top:12px">
+        <button class="btn soft" onclick="speakText(${JSON.stringify(w)},.78)">🐢 Slow</button>
+        <button class="btn" onclick="speakText(${JSON.stringify(w)},1)">🔊 Listen</button>
+        <button class="btn ghost" onclick="markWord(false)">↺ Practise again</button>
+        <button class="btn green" onclick="markWord(true)">✓ I know it</button>
+      </div>
+      <p class="muted" style="text-align:center">Word ${flashIndex+1} of 6</p>
+      <div class="progress"><div style="width:${(flashIndex+1)/6*100}%"></div></div>
+    </div>
+    <div class="card">
+      <h3>💡 Teacher tip</h3><p>${esc(l.tipEn)}</p><p class="thai">${thaiText(l.tipTh)}</p>
+      <h3 style="margin-top:20px">All 6 words</h3>
+      <div class="wordlist">${l.words.map((word,i)=>`<button class="wordchip" onclick="jumpWord(${i})"><b>${esc(word)} 🔊</b><span>${state.showThai?esc(l.thaiWords[i]):""}</span></button>`).join("")}</div>
+    </div>
+  </div>`;
+}
+function flipCard(){flashFlipped=!flashFlipped;renderStep()}
+function jumpWord(i){flashIndex=i;flashFlipped=false;renderStep();speakText(lesson(currentLesson).words[i],.9)}
+function markWord(known){
+  const l=lesson(currentLesson),w=l.words[flashIndex];
+  const key=l.id+":"+w.toLowerCase();
+  if(!state.wordsSeen[key]){state.wordsSeen[key]=true;state.daily.words++;addXP(2,"Word practised")}
+  if(!known) addMistake({lessonId:l.id,type:"word",prompt:`What does “${w}” mean?`,answer:l.thaiWords[flashIndex],choices:shuffle([l.thaiWords[flashIndex],...sample(l.thaiWords.filter(x=>x!==l.thaiWords[flashIndex]),2)])});
+  touchStudy();save();
+  if(flashIndex<5){flashIndex++;flashFlipped=false;renderStep()}
+  else toast("All 6 words done! Next: speaking 🎙️");
+}
+function speakStep(l){
+  return `<div class="card">
+    <h2>🎙️ Listen and repeat</h2>
+    <p class="muted">Listen first. Then tap <b>Speak now</b> and say the sentence. <span data-thai>ฟังก่อน แล้วกดพูดตาม</span></p>
+    ${l.sentences.map((s,i)=>`
+      <div class="sentence">${esc(personalise(s))}</div>
+      <p class="thai">${thaiText(personalise(l.thai[i]))}</p>
+      <div class="toolbar">
+        <button class="btn soft small" onclick="speakSentence(${i},.72)">🐢 Slow</button>
+        <button class="btn small" onclick="speakSentence(${i},1)">🔊 Normal</button>
+        <button class="btn green small" onclick="recordSpeech(${i})">🎙️ Speak now</button>
+      </div>
+      <p class="muted small" id="speech-${i}" aria-live="polite"></p>
+      ${i<2?'<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">':""}
+    `).join("")}
+    <div class="feedback info">⭐ Challenge sentence: <b>${esc(l.challenge)}</b>
+      <div class="toolbar" style="margin-top:9px"><button class="btn soft small" onclick="speakText(${JSON.stringify(l.challenge)},.85)">🔊 Listen to the challenge</button></div>
+    </div>
+  </div>`;
+}
+function readStep(l){
+  return `<div class="grid two">
+    <div class="card">
+      <h2>💬 Mini dialogue</h2>
+      <div class="dialogue">${l.dialogue.map(([who,text])=>`<div class="bubble ${who==="B"?"b":""}"><b>${who}:</b> ${esc(personalise(text))}</div>`).join("")}</div>
+      <p class="thai">${thaiText(l.dialogueTh)}</p>
+      <button class="btn" onclick="speakDialogue()">🔊 Listen to the dialogue</button>
+    </div>
+    <div class="card">
+      <h2>📖 Reading</h2>
+      <div class="reading">${esc(l.reading)}</div>
+      <p class="thai">${thaiText(l.readingTh)}</p>
+      <div class="toolbar"><button class="btn soft" onclick="speakText(${JSON.stringify(l.reading)},.88)">🔊 Listen</button></div>
+      <h3 style="margin-top:20px">Quick check</h3><p><b>${esc(l.readingQuestion)}</b></p>
+      <div id="readingChoices">${l.readingChoices.map((c,i)=>`<button class="choice" onclick="answerReading(${i},this)">${esc(c)}</button>`).join("")}</div>
+      <div id="readingFeedback"></div>
+    </div>
+  </div>`;
+}
+function answerReading(i,btn){
+  const l=lesson(currentLesson),ok=i===l.readingAnswer;
+  document.querySelectorAll("#readingChoices .choice").forEach((b,j)=>{b.classList.toggle("correct",j===l.readingAnswer);b.classList.toggle("wrong",j===i&&!ok)});
+  document.getElementById("readingFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"✅ Correct! เก่งมาก!":"↺ Good try. Read the text again and look for the answer."}</div>`;
+  if(ok) rewardOnce('reading:'+todayKey()+':'+l.id,5,"Reading check");
+}
+function writeStep(l){
+  const saved=localStorage.getItem("brightpath_write_"+l.id)||"";
+  return `<div class="card">
+    <h2>✍️ Writing mission</h2>
+    <p style="font-size:19px"><b>${esc(l.writingEn)}</b></p>
+    <p class="thai">${thaiText(l.writingTh)}</p>
+    <textarea id="writingBox" placeholder="Write in English here…" oninput="writingChanged()">${esc(saved)}</textarea>
+    <div class="toolbar" style="justify-content:space-between;margin-top:10px">
+      <span class="muted small" id="wordCount"></span>
+      <div class="toolbar"><button class="btn soft" onclick="toggleModel()">👀 Show an example</button>
+      <button class="btn green" onclick="finishWriting()">✓ I finished writing</button></div>
+    </div>
+    <div id="modelAnswer" style="display:none" class="feedback info"><b>Example:</b> ${esc(l.challenge)}<br><span class="small">Your answer can be different. Copy the structure, then change the details.</span></div>
+    <div id="finishBox" style="margin-top:18px"></div>
+  </div>`;
+}
+function writingChanged(){
+  const box=document.getElementById("writingBox");
+  localStorage.setItem("brightpath_write_"+currentLesson,box.value);
+  const n=box.value.trim()?box.value.trim().split(/\s+/).length:0;
+  document.getElementById("wordCount").textContent=n+" words · saved on this device";
+}
+function toggleModel(){const m=document.getElementById("modelAnswer");m.style.display=m.style.display==="none"?"block":"none"}
+function finishWriting(){
+  const box=document.getElementById("writingBox");
+  const n=box.value.trim()?box.value.trim().split(/\s+/).length:0;
+  if(n<5){toast("Write at least 5 words first ✍️");box.focus();return}
+  if(!state.daily.write){state.daily.write=1;rewardOnce('write:'+todayKey()+':'+currentLesson,10,"Writing mission")}
+  touchStudy();save();completeLesson();
+}
+function completeLesson(){
+  const l=lesson(currentLesson);
+  const score=state.best[l.id]||0;
+  if(!state.completed[l.id]){state.completed[l.id]=true;addXP(20,"Lesson completed")}
+  save();confetti();
+  const report=makeReport(l,score);
+  document.getElementById("finishBox").innerHTML=`
+    <div class="card" style="text-align:center;background:linear-gradient(145deg,#fff,#eefaf2)">
+      <div style="font-size:54px">🏆</div><h2>Lesson complete!</h2>
+      <div class="score-ring" style="--score:${score}"><b>${score}%</b></div>
+      <p><span class="stars" style="font-size:24px">${starText(l.id)}</span><br>
+      ${score>=90?"Excellent! You are ready for the next lesson.":score>=70?"Great work! A little review will make it perfect.":"Good effort! Review your mistakes, then try the quiz again."}</p>
+      <div class="toolbar" style="justify-content:center">
+        <button class="btn soft" onclick="copyText(${JSON.stringify(report)},'Result copied — send it to your teacher')">📋 Copy result for my teacher</button>
+        <button class="btn soft" onclick="copyReportCode(${l.id},${score})">🔑 Copy result code</button>
+        <button class="btn gold" onclick="openLesson(${Math.min(20,l.id+1)})">${l.id<20?"Next lesson →":"Back to lesson map"}</button>
+      </div>
+      <p class="muted small" style="white-space:pre-line">${esc(report)}</p>
+    </div>`;
+  document.getElementById("finishBox").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function makeReport(l,score){
+  const name=state.name||"Student";
+  const date=new Date().toLocaleDateString("en-GB");
+  return `🌟 BrightPath English\n${name} finished Lesson ${l.id}: ${l.title}\nQuiz score: ${score}% · Stars: ${starsFor(l.id)}/3\nDate: ${date}`;
+}
+
+function speakText(text,rate=1){
+  if(!("speechSynthesis" in window)){toast("Audio is not available in this browser");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(personalise(text).replace(/____/g,""));
+  u.lang="en-US";u.rate=rate;
+  const voices=speechSynthesis.getVoices();
+  u.voice=voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+  speechSynthesis.speak(u);
+}
+function speakSentence(i,rate){speakText(lesson(currentLesson).sentences[i],rate)}
+function speakDialogue(){
+  const l=lesson(currentLesson);
+  speakText(l.dialogue.map(x=>personalise(x[1])).join(" "),.88);
+}
+function normalise(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function speechScore(target,said){
+  const a=normalise(target).split(" ").filter(Boolean),b=new Set(normalise(said).split(" ").filter(Boolean));
+  if(!a.length) return 0;
+  return Math.round(a.filter(w=>b.has(w)).length/a.length*100);
+}
+function recordSpeech(i){
+  const l=lesson(currentLesson),status=document.getElementById("speech-"+i);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){status.innerHTML="🎧 This browser cannot check speaking. Listen, repeat out loud 3 times, then continue.";return}
+  const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
+  status.textContent="🎙️ Listening… speak now.";
+  r.onresult=e=>{
+    const said=e.results[0][0].transcript;
+    const target=personalise(l.sentences[i]).replace(/____/g,state.name||"");
+    const score=speechScore(target,said);
+    status.innerHTML=`You said: <b>“${esc(said)}”</b><br>${score>=80?"✅ Excellent pronunciation!":score>=55?"👍 Good! Listen once more and repeat slowly.":"↺ Good try. Listen slowly, then say it word by word."} <b>${score}% match</b>`;
+    if(score>=55){if(rewardOnce('speak:'+todayKey()+':'+l.id+':'+i,10,"Speaking practice"))state.daily.speak++;touchStudy();save()}
+  };
+  r.onerror=e=>{status.textContent="Microphone: "+e.error+". Check microphone permission, or listen and repeat out loud."};
+  try{r.start()}catch(e){status.textContent="Microphone could not start. Listen and repeat out loud."}
+}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sample(arr,n){return shuffle(arr).slice(0,n)}
+function startQuiz(){
+  const l=lesson(currentLesson);
+  const otherWords=LESSONS.filter(x=>x.id!==l.id).flatMap(x=>x.words);
+  const otherThai=LESSONS.filter(x=>x.id!==l.id).flatMap(x=>x.thaiWords);
+  const wi=Math.floor(Math.random()*6),wj=(wi+2)%6;
+  const sentence=l.sentences[Math.floor(Math.random()*3)];
+  const otherSentences=sample(LESSONS.filter(x=>x.id!==l.id).flatMap(x=>x.sentences),2);
+  const orderSentence=l.sentences.find(s=>normalise(s).split(" ").length>=4&&!s.includes("____"))||l.sentences[0];
+  const fillWord=l.words.find(w=>sentence.toLowerCase().includes(w.toLowerCase().split(" ")[0]))||l.words[0];
+  const fillSentence=sentence.replace(new RegExp(fillWord.split(" ")[0],"i"),"_____");
+  quiz=shuffle([
+    {type:"choice",prompt:`What does “${l.words[wi]}” mean?`,th:"คำนี้แปลว่าอะไร",answer:l.thaiWords[wi],choices:shuffle([l.thaiWords[wi],...sample([...l.thaiWords.filter((_,i)=>i!==wi),...otherThai],2)]),explain:`${l.words[wi]} = ${l.thaiWords[wi]}`},
+    {type:"choice",prompt:`Choose the English for “${l.thaiWords[wj]}”.`,th:"เลือกคำภาษาอังกฤษที่ถูกต้อง",answer:l.words[wj],choices:shuffle([l.words[wj],...sample([...l.words.filter((_,i)=>i!==wj),...otherWords],2)]),explain:`${l.thaiWords[wj]} = ${l.words[wj]}`},
+    {type:"listen",prompt:"Listen. Which sentence do you hear?",th:"ฟังแล้วเลือกประโยคที่ได้ยิน",audio:sentence,answer:sentence,choices:shuffle([sentence,...otherSentences]),explain:sentence},
+    {type:"choice",prompt:fillSentence,th:"เลือกคำที่หายไป",answer:fillWord,choices:shuffle([fillWord,...sample(l.words.filter(w=>w!==fillWord),2)]),explain:`The missing word is “${fillWord}”.`},
+    {type:"order",prompt:"Put the words in order.",th:"เรียงคำให้เป็นประโยค",answer:orderSentence,tokens:shuffle(orderSentence.replace(/[.!?]/g,"").split(/\s+/)),explain:orderSentence},
+    {type:"choice",prompt:l.readingQuestion,th:"ตอบคำถามจากเรื่องที่อ่าน",answer:l.readingChoices[l.readingAnswer],choices:shuffle(l.readingChoices),explain:l.readingChoices[l.readingAnswer]}
+  ]);
+  quizIndex=0;quizScore=0;quizAnswered=false;orderAnswer=[];
+}
+function quizStep(l){
+  if(!quiz) startQuiz();
+  if(quizIndex>=quiz.length){
+    const pct=Math.round(quizScore/quiz.length*100);
+    return `<div class="card" style="text-align:center">
+      <div style="font-size:52px">${pct>=90?"🏆":pct>=70?"🌟":"💪"}</div>
+      <h2>Quiz finished!</h2><div class="score-ring" style="--score:${pct}"><b>${pct}%</b></div>
+      <p>You got <b>${quizScore} of ${quiz.length}</b> correct.</p>
+      <div class="toolbar" style="justify-content:center">
+        <button class="btn soft" onclick="quiz=null;startQuiz();renderStep()">↺ Try again</button>
+        <button class="btn green" onclick="goStep(5)">Next: Writing →</button>
+      </div></div>`;
+  }
+  const q=quiz[quizIndex];
+  let body="";
+  if(q.type==="order"){
+    body=`<div class="token-answer" id="orderAnswer">${orderAnswer.map((t,i)=>`<button class="token" onclick="removeToken(${i})">${esc(t)}</button>`).join("")||'<span class="muted">Tap words below…</span>'}</div>
+      <div class="token-bank">${q.tokens.map((t,i)=>`<button class="token ${orderAnswer.includes(t+"__"+i)?"used":""}" onclick="addToken('${esc(t)}',${i})">${esc(t)}</button>`).join("")}</div>
+      <button class="btn" ${quizAnswered?"disabled":""} onclick="checkOrder()">Check my sentence</button>`;
+  }else{
+    body=(q.type==="listen"?`<div class="toolbar"><button class="btn" onclick="speakText(${JSON.stringify(q.audio)},.82)">🔊 Play the sentence</button><button class="btn soft" onclick="speakText(${JSON.stringify(q.audio)},.62)">🐢 Slow</button></div>`:"")
+      +q.choices.map(c=>`<button class="choice" ${quizAnswered?"disabled":""} onclick="answerQuiz(${JSON.stringify(c)},this)">${esc(personalise(c))}</button>`).join("");
+  }
+  return `<div class="card">
+    <div class="toolbar" style="justify-content:space-between"><span class="badge gold">Question ${quizIndex+1} of ${quiz.length}</span><span class="badge">Score ${quizScore}</span></div>
+    <div class="progress" style="margin:14px 0"><div style="width:${quizIndex/quiz.length*100}%"></div></div>
+    <h2>${esc(q.prompt)}</h2><p class="thai">${thaiText(q.th)}</p>
+    ${body}<div id="quizFeedback"></div>
+    ${quizAnswered?`<button class="btn gold" onclick="nextQuiz()">${quizIndex===quiz.length-1?"See my result →":"Next question →"}</button>`:""}
+  </div>`;
+}
+function recordQuiz(ok,q){
+  state.quizTotal++;if(ok)state.quizRight++;
+  if(ok){quizScore++;rewardOnce('quiz:'+todayKey()+':'+currentLesson+':'+q.prompt,10,"Quiz answer")}else addMistake({lessonId:currentLesson,type:q.type,prompt:q.prompt,answer:q.answer,choices:q.choices||null});
+  touchStudy();save();
+}
+function answerQuiz(choice,btn){
+  if(quizAnswered)return;quizAnswered=true;
+  const q=quiz[quizIndex],ok=choice===q.answer;
+  document.querySelectorAll("#stepRoot .choice").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent.trim()===personalise(q.answer).trim())b.classList.add("correct");
+    else if(b===btn&&!ok)b.classList.add("wrong");
+  });
+  recordQuiz(ok,q);
+  document.getElementById("quizFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"✅ Correct!":"↺ Not quite."} ${esc(q.explain)}</div><button class="btn gold" onclick="nextQuiz()">${quizIndex===quiz.length-1?"See my result →":"Next question →"}</button>`;
+}
+function addToken(token,i){
+  const key=token+"__"+i;
+  if(quizAnswered||orderAnswer.includes(key))return;
+  orderAnswer.push(key);renderStep();
+}
+function removeToken(i){if(quizAnswered)return;orderAnswer.splice(i,1);renderStep()}
+function checkOrder(){
+  if(quizAnswered)return;
+  const q=quiz[quizIndex];
+  const built=orderAnswer.map(x=>x.split("__")[0]).join(" ");
+  const ok=normalise(built)===normalise(q.answer);
+  quizAnswered=true;recordQuiz(ok,q);renderStep();
+  const f=document.getElementById("quizFeedback");
+  if(f)f.innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"✅ Perfect sentence! +10 XP":"↺ Good try."} Correct sentence: <b>${esc(q.answer)}</b></div>`;
+}
+function nextQuiz(){
+  quizIndex++;quizAnswered=false;orderAnswer=[];
+  if(quizIndex>=quiz.length){
+    const pct=Math.round(quizScore/quiz.length*100);
+    state.best[currentLesson]=Math.max(state.best[currentLesson]||0,pct);
+    state.daily.quiz=1;touchStudy();save();
+    if(pct>=70)confetti();
+  }
+  renderStep();
+}
+function addMistake(m){
+  const key=(m.lessonId+"|"+m.prompt).toLowerCase();
+  const old=state.mistakes.find(x=>x.key===key);
+  if(old){old.box=1;old.due=Date.now()+86400000}
+  else state.mistakes.push({...m,key,box:1,due:Date.now()+86400000,added:Date.now()});
+  save();
+}
+function renderReview(){
+  const root=document.getElementById("reviewRoot");
+  const items=[...state.mistakes].sort((a,b)=>a.due-b.due);
+  if(!items.length){
+    root.innerHTML=`<div class="card empty"><div class="big">🎉</div><h2>No mistakes to review</h2><p>Finish a lesson quiz. Anything tricky will appear here for smart practice.</p><button class="btn" onclick="showView('lessons')">Choose a lesson</button></div>`;
+    return;
+  }
+  reviewIndex=Math.min(reviewIndex,items.length-1);
+  const m=items[reviewIndex],l=lesson(m.lessonId);
+  const choices=m.choices&&m.choices.length?m.choices:shuffle([m.answer,...sample(LESSONS.flatMap(x=>x.thaiWords).filter(x=>x!==m.answer),2)]);
+  root.innerHTML=`<div class="card">
+    <div class="toolbar" style="justify-content:space-between"><span class="badge pink">Review ${reviewIndex+1} of ${items.length}</span><span class="badge">${l.icon} Lesson ${l.id}</span></div>
+    <h2 style="margin-top:18px">${esc(m.prompt)}</h2>
+    <p class="muted">${esc(l.title)} · ${thaiText(l.thaiTitle)}</p>
+    ${choices.map(c=>`<button class="choice" ${reviewAnswered?"disabled":""} onclick="answerReview(${JSON.stringify(c)},${JSON.stringify(m.key)},this)">${esc(personalise(c))}</button>`).join("")}
+    <div id="reviewFeedback"></div>
+    <div class="toolbar" style="justify-content:space-between;margin-top:14px">
+      <button class="btn ghost" onclick="openLesson(${l.id})">Open this lesson</button>
+      <button class="btn soft" onclick="reviewIndex=(reviewIndex+1)%${items.length};reviewAnswered=false;renderReview()">Next review →</button>
+    </div></div>`;
+}
+function answerReview(choice,key,btn){
+  if(reviewAnswered)return;reviewAnswered=true;
+  const m=state.mistakes.find(x=>x.key===key);if(!m)return;
+  const ok=choice===m.answer;
+  document.querySelectorAll("#reviewRoot .choice").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent.trim()===personalise(m.answer).trim())b.classList.add("correct");
+    else if(b===btn&&!ok)b.classList.add("wrong");
+  });
+  if(ok){
+    m.box=(m.box||1)+1;m.due=Date.now()+(m.box>=3?7:3)*86400000;
+    if(m.box>=4)state.mistakes=state.mistakes.filter(x=>x.key!==key);
+    rewardOnce('review:'+todayKey()+':'+key,5,"Smart review");
+  }else{m.box=1;m.due=Date.now()+86400000}
+  save();
+  document.getElementById("reviewFeedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"✅ Yes! This one is getting easier.":"↺ The correct answer is highlighted. It will come back tomorrow."}</div>`;
+}
+
+function parseAssignment(){
+  const p=new URLSearchParams(location.search);
+  const id=Number(p.get("lesson"));
+  if(!id||id<1||id>20)return null;
+  return {lesson:id,title:p.get("title")||"",message:p.get("message")||"",due:p.get("due")||""};
+}
+function renderAssignment(){
+  const root=document.getElementById("assignmentBanner");
+  if(!assignment){root.innerHTML="";return}
+  const l=lesson(assignment.lesson);
+  root.innerHTML=`<div class="assignment">
+    <span class="badge gold">📚 HOMEWORK ASSIGNMENT</span>
+    <h2>${esc(assignment.title||("Lesson "+l.id+": "+l.title))}</h2>
+    <p>${esc(assignment.message||"Finish the words, speaking, reading, quiz and writing.")}</p>
+    <p class="muted small">${l.icon} ${esc(l.title)} · ${thaiText(l.thaiTitle)}${assignment.due?" · Due "+esc(assignment.due):""}</p>
+    <button class="btn gold" onclick="openLesson(${l.id})">▶ Start my homework</button>
+  </div>`;
+}
+function renderTeacherBase(){
+  const sel=document.getElementById("assignLesson");
+  if(!sel.options.length){
+    sel.innerHTML=LESSONS.map(l=>`<option value="${l.id}">Lesson ${l.id} · ${esc(l.title)}</option>`).join("");
+    sel.value=assignment?.lesson||nextLessonId();
+    document.getElementById("assignTitle").value="English homework — Lesson "+sel.value;
+    document.getElementById("assignMessage").value="Please finish the words, speaking, quiz and writing. Send me your result when you finish.";
+  }
+  updateAssignmentLink();
+}
+function assignmentURL(){
+  const id=document.getElementById("assignLesson").value;
+  const url=new URL(location.href);url.search="";url.hash="";
+  url.searchParams.set("lesson",id);
+  const title=document.getElementById("assignTitle").value.trim();
+  const message=document.getElementById("assignMessage").value.trim();
+  const due=document.getElementById("assignDue").value;
+  if(title)url.searchParams.set("title",title);
+  if(message)url.searchParams.set("message",message);
+  if(due)url.searchParams.set("due",due);
+  return url.toString();
+}
+function updateAssignmentLink(){
+  const el=document.getElementById("assignmentLink");
+  if(el)el.textContent=assignmentURL();
+}
+async function copyText(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg||"Copied ✓")}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();toast(msg||"Copied ✓");
+  }
+}
+function copyAssignmentLink(){copyText(assignmentURL(),"Homework link copied ✓")}
+async function shareAssignment(){
+  const url=assignmentURL(),title=document.getElementById("assignTitle").value||"BrightPath English homework";
+  if(navigator.share){try{await navigator.share({title,text:title,url});return}catch(e){}}
+  copyText(url,"Homework link copied ✓");
+}
+function previewAssignment(){location.href=assignmentURL()}
+function printWorksheet(){
+  const l=lesson(document.getElementById("assignLesson").value||currentLesson);
+  document.getElementById("printRoot").innerHTML=`
+    <h1>🌟 BrightPath English — Lesson ${l.id}: ${esc(l.title)}</h1>
+    <p><b>Name:</b> ______________________ &nbsp; <b>Date:</b> ______________________</p>
+    <h2>1. Words · คำศัพท์</h2>
+    <table><tr><th>English</th><th>Thai</th><th>Write it again</th></tr>
+    ${l.words.map((w,i)=>`<tr><td>${esc(w)}</td><td>${esc(l.thaiWords[i])}</td><td></td></tr>`).join("")}</table>
+    <h2>2. Read and repeat</h2>${l.sentences.map(s=>`<p>☐ ${esc(personalise(s))}</p>`).join("")}
+    <h2>3. Reading</h2><p>${esc(l.reading)}</p><p><b>${esc(l.readingQuestion)}</b></p>
+    ${l.readingChoices.map(c=>`<p>☐ ${esc(c)}</p>`).join("")}
+    <h2>4. Writing</h2><p>${esc(l.writingEn)}</p>
+    ${"<p>________________________________________________________________________</p>".repeat(5)}
+    <p><b>Teacher tip:</b> ${esc(l.tipEn)}</p>`;
+  window.print();
+}
+function exportProgress(){
+  const blob=new Blob([JSON.stringify({app:"BrightPath English",version:2,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="brightpath-progress.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Progress backup downloaded ✓");
+}
+function importProgress(event){
+  const file=event.target.files[0];if(!file)return;
+  file.text().then(text=>{
+    const data=JSON.parse(text);
+    if(!data.state||data.app!=="BrightPath English")throw new Error("Wrong file");
+    state={...defaultState(),...data.state};save();renderAll();toast("Progress imported ✓");
+  }).catch(()=>toast("That backup file could not be imported"));
+  event.target.value="";
+}
+function resetProgress(){
+  if(!confirm("Reset all BrightPath progress on this device?"))return;
+  state=defaultState();save();renderAll();showView("home");toast("Progress reset");
+}
+function confetti(){
+  const box=document.createElement("div");box.className="confetti";
+  const colors=["#ffc93c","#ff6b5e","#15965c","#2563eb","#f40679","#7c5cff"];
+  for(let i=0;i<70;i++){
+    const p=document.createElement("i");
+    p.style.left=Math.random()*100+"vw";p.style.background=colors[i%colors.length];
+    p.style.animationDelay=(Math.random()*.5)+"s";p.style.transform=`rotate(${Math.random()*360}deg)`;
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3200);
+}
+function renderAllBase(){
+  renderAssignment();renderHome();renderLessons();
+  if(document.getElementById("view-lesson").classList.contains("active"))renderLesson();
+  if(document.getElementById("view-review").classList.contains("active"))renderReview();
+  renderHeader();
+}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+// ===== BrightPath V3 additions (no AI tutor) =====
+let placement=null,placementIndex=0,placementScore=0,boss=null,bossIndex=0,bossScore=0,bossTimer=null,matchState=null,dialogueChoice=null;
+function ensureV3(){
+  state.placement=state.placement||null;
+  state.badges=state.badges||{};
+  state.boss=state.boss||{best:0,wins:0,last:""};
+  state.settings=state.settings||{dark:false,large:false};
+  state.customLessons=state.customLessons||[];
+  state.teacherOS=state.teacherOS||{students:[],reports:[],events:[],prospects:[],payments:[]};
+  document.body.classList.toggle("dark",!!state.settings.dark);
+  document.body.classList.toggle("large",!!state.settings.large);
+  // Custom lesson carried inside an assignment link
+  try{
+    const p=new URLSearchParams(location.search);
+    if(p.get("custom")){
+      const custom=JSON.parse(decodeURIComponent(escape(atob(p.get("custom").replace(/-/g,"+").replace(/_/g,"/")))));
+      if(custom&&custom.id&&!LESSONS.some(l=>l.id===custom.id)) LESSONS.push(custom);
+      assignment={lesson:custom.id,title:p.get("title")||custom.title,message:p.get("message")||"",due:p.get("due")||""};
+    }
+  }catch(e){}
+  state.customLessons.forEach(l=>{if(!LESSONS.some(x=>x.id===l.id))LESSONS.push(l)});
+}
+function showView(name){
+  ensureV3();showViewBase(name);
+  document.getElementById("teacherExtra").style.display=name==="teacher"?"":"none";
+  if(name==="stories")renderStories();
+  if(name==="teacher")renderTeacherExtra();
+}
+function renderAll(){ensureV3();renderAllBase();renderHomeExtra();document.getElementById("teacherExtra").style.display=document.getElementById("view-teacher").classList.contains("active")?"":"none"}
+function avatarInfo(){
+  const levels=[[0,"🥚","Egg Explorer"],[100,"🐣","Word Chick"],[300,"🦊","Clever Fox"],[700,"🦉","Wise Owl"],[1200,"🐉","English Dragon"],[2000,"👑","BrightPath Champion"]];
+  let cur=levels[0],next=null;
+  levels.forEach((l,i)=>{if(state.xp>=l[0]){cur=l;next=levels[i+1]||null}});
+  return {emoji:cur[1],name:cur[2],nextAt:next?next[0]:null,nextName:next?next[2]:null};
+}
+function badgeList(){
+  const done=Object.keys(state.completed).length,words=Object.keys(state.wordsSeen).length;
+  return [
+    ["🌱","First steps",done>=1],["🔥","3-day streak",state.streak>=3],["🃏","50 words",words>=50],
+    ["⭐","100 XP",state.xp>=100],["🏆","Boss winner",(state.boss?.wins||0)>=1],["🎓","10 lessons",done>=10],
+    ["👑","All 20 lessons",done>=20],["🎯","Placement done",!!state.placement]
+  ];
+}
+function renderHome(){
+  ensureV3();renderHomeBase();renderHomeExtra();
+}
+function renderHomeExtra(){
+  const root=document.getElementById("homeExtra");if(!root)return;
+  const a=avatarInfo(),done=Object.keys(state.completed).length;
+  const pct=a.nextAt?Math.min(100,state.xp/a.nextAt*100):100;
+  root.innerHTML=`
+  <div class="grid two" style="margin-top:16px">
+    <div class="card avatar-card">
+      <div class="avatar">${a.emoji}</div>
+      <div><span class="badge gold">MY COMPANION</span><h2 style="margin:8px 0 2px">${a.name}</h2>
+      <p class="muted">${state.xp} XP ${a.nextAt?`· ${a.nextAt-state.xp} XP to become ${a.nextName}`:"· highest level reached"}</p>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+      <div class="badges" style="margin-top:14px">${badgeList().map(b=>`<span class="badge ${b[2]?"":"locked"}" title="${b[1]}">${b[0]} ${b[1]}</span>`).join("")}</div></div>
+    </div>
+    <div class="card">
+      <h2>🧭 Find my level</h2>
+      <p class="muted">${state.placement?`Your level: <b>${esc(state.placement.level)}</b> · ${state.placement.score}/12 · Start around Lesson ${state.placement.lesson}.`:"12 quick questions. No stress: this only chooses the best starting lesson."}</p>
+      <div class="toolbar"><button class="btn" onclick="startPlacement()">${state.placement?"↺ Take it again":"▶ Start placement test"}</button>
+      ${state.placement?`<button class="btn soft" onclick="openLesson(${state.placement.lesson})">Go to Lesson ${state.placement.lesson}</button>`:""}</div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>🐉 Weekly Boss Battle</h3>
+      <p class="muted">10 mixed questions against the clock. Best score: <b>${state.boss.best||0}%</b> · Wins: <b>${state.boss.wins||0}</b></p>
+      <button class="btn coral" onclick="startBoss()">⚔️ Fight the boss</button>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h2>👨‍👩‍👧 Parent summary · สรุปสำหรับผู้ปกครอง</h2>
+      <p>${esc(state.name||"Your child")} completed <b>${done} of 20 lessons</b>, earned <b>${state.xp} XP</b> and has a <b>${state.streak}-day streak</b>.</p>
+      <p class="thai">ทำบทเรียนเสร็จแล้ว ${done} จาก 20 บท · ${state.xp} XP · เรียนต่อเนื่อง ${state.streak} วัน</p>
+      <button class="btn soft" onclick="copyParentSummary()">📋 Copy parent summary</button>
+      <button class="btn ghost" onclick="downloadCertificate('BrightPath progress',${done})">🏅 Download certificate</button>
+    </div>
+    <div class="card"><h2>⚙️ Comfort settings</h2>
+      <div class="toolbar">
+        <button class="btn soft" onclick="toggleSetting('dark')">${state.settings.dark?"☀️ Light mode":"🌙 Dark mode"}</button>
+        <button class="btn soft" onclick="toggleSetting('large')">${state.settings.large?"A Normal text":"A+ Large text"}</button>
+        <button class="btn ghost" onclick="showView('stories')">📚 Story library</button>
+      </div>
+      <p class="muted small">No ads. No stranger chat. No AI tutor. Progress stays on this device unless the student sends a result code to the teacher.</p>
+    </div>
+  </div>`;
+}
+function toggleSetting(key){ensureV3();state.settings[key]=!state.settings[key];save();ensureV3();renderHomeExtra()}
+function copyParentSummary(){
+  const done=Object.keys(state.completed).length;
+  copyText(`🌟 BrightPath English\n${state.name||"Student"}: ${done}/20 lessons · ${state.xp} XP · ${state.streak}-day streak\nสรุป: ทำเสร็จ ${done}/20 บทเรียน · ${state.xp} XP · เรียนต่อเนื่อง ${state.streak} วัน`,"Parent summary copied ✓");
+}
+function placementQuestions(){
+  const fixed=[
+    {q:"She ___ my teacher.",choices:["is","are","am"],a:"is",lesson:1},
+    {q:"I have two ___.",choices:["book","books","bookes"],a:"books",lesson:4},
+    {q:"He ___ football every Friday.",choices:["play","plays","playing"],a:"plays",lesson:19},
+    {q:"There ___ many students.",choices:["is","are","am"],a:"are",lesson:18},
+    {q:"___ do you live?",choices:["Where","Who","What"],a:"Where",lesson:20},
+    {q:"I can swim, but I ___ sing.",choices:["can't","don't can","not can"],a:"can't",lesson:17}
+  ];
+  const vocab=sample(LESSONS,6).map(l=>{
+    const i=Math.floor(Math.random()*6);
+    return {q:`What does “${l.words[i]}” mean?`,choices:shuffle([l.thaiWords[i],...sample(LESSONS.filter(x=>x.id!==l.id).flatMap(x=>x.thaiWords),2)]),a:l.thaiWords[i],lesson:l.id};
+  });
+  return shuffle([...fixed,...vocab]);
+}
+function startPlacement(){
+  placement=placementQuestions();placementIndex=0;placementScore=0;
+  showViewBase("placement");document.getElementById("teacherExtra").style.display="none";renderPlacement();
+}
+function renderPlacement(){
+  const root=document.getElementById("placementRoot");
+  if(placementIndex>=placement.length){
+    const level=placementScore>=10?"A2 starter":placementScore>=7?"A1+":placementScore>=4?"A1":"A1 beginner";
+    const lessonId=placementScore>=10?16:placementScore>=7?11:placementScore>=4?6:1;
+    state.placement={score:placementScore,level,lesson:lessonId,date:todayKey()};save();confetti();
+    root.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:58px">🧭</div><h2>Your level: ${level}</h2>
+      <div class="score-ring" style="--score:${Math.round(placementScore/12*100)}"><b>${placementScore}/12</b></div>
+      <p>Start around <b>Lesson ${lessonId}</b>. You can still open every lesson.</p>
+      <div class="toolbar" style="justify-content:center"><button class="btn gold" onclick="openLesson(${lessonId})">Start Lesson ${lessonId}</button><button class="btn soft" onclick="showView('home')">Home</button></div></div>`;
+    return;
+  }
+  const q=placement[placementIndex];
+  root.innerHTML=`<div class="card"><span class="badge gold">Placement ${placementIndex+1} of 12</span>
+    <div class="progress" style="margin:14px 0"><div style="width:${placementIndex/12*100}%"></div></div>
+    <h2>${esc(q.q)}</h2>
+    ${q.choices.map(c=>`<button class="choice" onclick="answerPlacement(${JSON.stringify(c)})">${esc(c)}</button>`).join("")}
+    <button class="btn ghost" onclick="showView('home')">Stop test</button></div>`;
+}
+function answerPlacement(choice){
+  if(choice===placement[placementIndex].a)placementScore++;
+  placementIndex++;renderPlacement();
+}
+function startBoss(){
+  const pool=LESSONS.filter(l=>state.completed[l.id]);
+  const source=pool.length>=3?pool:LESSONS;
+  boss=sample(source,Math.min(10,source.length)).map(l=>{
+    const i=Math.floor(Math.random()*6);
+    return {q:`${l.icon} What does “${l.words[i]}” mean?`,choices:shuffle([l.thaiWords[i],...sample(LESSONS.filter(x=>x.id!==l.id).flatMap(x=>x.thaiWords),2)]),a:l.thaiWords[i]};
+  });
+  while(boss.length<10){const l=sample(LESSONS,1)[0];boss.push({q:l.readingQuestion,choices:shuffle(l.readingChoices),a:l.readingChoices[l.readingAnswer]})}
+  bossIndex=0;bossScore=0;
+  showViewBase("placement");document.getElementById("teacherExtra").style.display="none";
+  let seconds=120;clearInterval(bossTimer);
+  bossTimer=setInterval(()=>{seconds--;const el=document.getElementById("bossTime");if(el)el.textContent=seconds+"s";if(seconds<=0){clearInterval(bossTimer);bossIndex=boss.length;renderBoss()}},1000);
+  renderBoss(seconds);
+}
+function renderBoss(seconds){
+  const root=document.getElementById("placementRoot");
+  if(bossIndex>=boss.length){
+    clearInterval(bossTimer);
+    const pct=Math.round(bossScore/boss.length*100);
+    state.boss.best=Math.max(state.boss.best||0,pct);
+    if(pct>=70&&state.boss.last!==todayKey()){state.boss.wins++;state.boss.last=todayKey();addXP(50,"Boss defeated")}
+    save();if(pct>=70)confetti();
+    root.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:62px">${pct>=70?"🏆":"🐉"}</div>
+      <h2>${pct>=70?"Boss defeated!":"The boss wins this time"}</h2>
+      <div class="score-ring" style="--score:${pct}"><b>${pct}%</b></div>
+      <p>${bossScore} of ${boss.length} correct.</p>
+      <div class="toolbar" style="justify-content:center"><button class="btn coral" onclick="startBoss()">↺ Fight again</button>
+      <button class="btn soft" onclick="downloadCertificate('Weekly Boss Battle',${pct})">🏅 Certificate</button>
+      <button class="btn ghost" onclick="showView('home')">Home</button></div></div>`;
+    return;
+  }
+  const q=boss[bossIndex];
+  root.innerHTML=`<div class="card"><div class="toolbar" style="justify-content:space-between"><span class="badge pink">🐉 Boss ${bossIndex+1}/10</span><span class="badge gold">⏱️ <span id="bossTime">${seconds||120}s</span></span><span class="badge">Score ${bossScore}</span></div>
+    <h2 style="margin-top:18px">${esc(q.q)}</h2>
+    ${q.choices.map(c=>`<button class="choice" onclick="answerBoss(${JSON.stringify(c)})">${esc(c)}</button>`).join("")}</div>`;
+}
+function answerBoss(choice){
+  if(choice===boss[bossIndex].a){bossScore++;addXP(5,"Boss answer")}
+  bossIndex++;renderBoss();
+}
+function renderStories(){
+  ensureV3();
+  const dict={};LESSONS.forEach(l=>l.words.forEach((w,i)=>dict[w.toLowerCase()]=l.thaiWords[i]));
+  document.getElementById("storyRoot").innerHTML=`<div class="lesson-grid">${LESSONS.map(l=>`
+    <button class="lesson-card" onclick="openStory(${l.id})"><div class="icon">${l.icon}</div>
+    <h3>${esc(l.title)}</h3><p>${esc(l.reading.slice(0,90))}…</p>
+    <div class="meta"><span>📖 1 minute</span><span class="stars">${starText(l.id)}</span></div></button>`).join("")}</div>`;
+}
+function openStory(id){
+  const l=lesson(id),dict={};
+  LESSONS.forEach(x=>x.words.forEach((w,i)=>dict[w.toLowerCase()]=x.thaiWords[i]));
+  const html=l.reading.split(/(\s+)/).map(part=>{
+    const clean=part.toLowerCase().replace(/[^a-z']/g,"");
+    return dict[clean]?`<button class="story-word known" onclick="toast('${esc(clean)} = ${esc(dict[clean])}')">${esc(part)}</button>`:esc(part);
+  }).join("");
+  document.getElementById("storyRoot").innerHTML=`<div class="card">
+    <button class="btn ghost small" onclick="renderStories()">← All stories</button>
+    <h2 style="margin-top:16px">${l.icon} ${esc(l.title)}</h2>
+    <div class="reading">${html}</div><p class="thai">${thaiText(l.readingTh)}</p>
+    <div class="toolbar"><button class="btn" onclick="speakText(${JSON.stringify(l.reading)},.88)">🔊 Listen</button>
+    <button class="btn soft" onclick="openLesson(${l.id})">Open Lesson ${l.id}</button></div>
+    <h3 style="margin-top:20px">${esc(l.readingQuestion)}</h3>
+    ${l.readingChoices.map((c,i)=>`<button class="choice" onclick="this.classList.add('${i===l.readingAnswer?"correct":"wrong"}');toast('${i===l.readingAnswer?"✅ Correct!":"↺ Try again"}')">${esc(c)}</button>`).join("")}
+  </div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function downloadCertificate(title,value){
+  const c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#17324d");g.addColorStop(1,"#15965c");
+  x.fillStyle=g;x.fillRect(0,0,1200,850);x.fillStyle="#fff";x.strokeStyle="#ffc93c";x.lineWidth=10;x.strokeRect(45,45,1110,760);
+  x.textAlign="center";x.font="90px system-ui";x.fillText("🌟",600,175);
+  x.font="bold 58px system-ui";x.fillText("BrightPath English",600,270);
+  x.font="38px system-ui";x.fillText("Certificate of Achievement",600,340);
+  x.font="bold 64px system-ui";x.fillStyle="#ffc93c";x.fillText(state.name||"BrightPath Student",600,460);
+  x.fillStyle="#fff";x.font="36px system-ui";x.fillText(title+" · "+value,600,550);
+  x.font="30px system-ui";x.fillText(new Date().toLocaleDateString("en-GB"),600,650);
+  const a=document.createElement("a");a.download="brightpath-certificate.png";a.href=c.toDataURL("image/png");a.click();
+  toast("Certificate downloaded 🏅");
+}
+function reportCode(l,score){
+  const data={app:"BrightPath",v:3,name:state.name||"Student",lesson:l.id,title:l.title,score,stars:starsFor(l.id),xp:state.xp,date:todayKey(),mistakes:state.mistakes.filter(m=>m.lessonId===l.id).map(m=>m.prompt)};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function copyReportCode(id,score){copyText(reportCode(lesson(id),score),"Result code copied — send it to your teacher ✓")}
+
+// ===== Play, speaking and reading upgrades =====
+function playStep(l){
+  if(!matchState||matchState.lesson!==l.id){
+    matchState={lesson:l.id,selected:null,done:new Set(),left:shuffle(l.words.map((w,i)=>({w,i}))),right:shuffle(l.thaiWords.map((w,i)=>({w,i}))),dictation:"",dictChecked:false};
+  }
+  const sentence=l.sentences[0];
+  return `<div class="grid two">
+    <div class="card"><h2>🧩 Match the words</h2><p class="muted">Tap an English word, then its Thai meaning.</p>
+      <div class="match-grid">
+        <div class="grid">${matchState.left.map(x=>`<button class="match-btn ${matchState.selected===x.i?"selected":""} ${matchState.done.has(x.i)?"done":""}" onclick="matchPick(${x.i})">${esc(x.w)}</button>`).join("")}</div>
+        <div class="grid">${matchState.right.map(x=>`<button class="match-btn ${matchState.done.has(x.i)?"done":""}" onclick="matchAnswer(${x.i})">${esc(x.w)}</button>`).join("")}</div>
+      </div><p><b>${matchState.done.size}/6 matched</b></p></div>
+    <div class="card"><h2>🎧 Dictation</h2><p class="muted">Listen and type the sentence. Capital letters do not matter.</p>
+      <div class="toolbar"><button class="btn" onclick="speakText(${JSON.stringify(sentence)},.8)">🔊 Listen</button>
+      <button class="btn soft" onclick="speakText(${JSON.stringify(sentence)},.6)">🐢 Slow</button></div>
+      <div class="field"><label for="dictationBox">Your sentence</label><input id="dictationBox" value="${esc(matchState.dictation)}" placeholder="Type what you hear…" autocomplete="off"></div>
+      <button class="btn green" onclick="checkDictation()">Check dictation</button>
+      <div id="dictationFeedback">${matchState.dictChecked?`<div class="feedback info">Answer: <b>${esc(personalise(sentence))}</b></div>`:""}</div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>⚡ Word race</h3><p class="muted">Say all 6 words out loud as fast as you can, then tap Done.</p>
+      <p style="font-size:20px"><b>${l.words.map(esc).join(" · ")}</b></p>
+      <button class="btn gold" onclick="rewardOnce('race:'+todayKey()+':'+${l.id},10,'Word race');toast('⚡ Word race done!')">✓ Done</button>
+    </div></div>`;
+}
+function matchPick(i){if(matchState.done.has(i))return;matchState.selected=i;renderStep()}
+function matchAnswer(i){
+  if(matchState.selected===null){toast("Choose an English word first");return}
+  if(matchState.selected===i){
+    matchState.done.add(i);matchState.selected=null;
+    if(matchState.done.size===6){rewardOnce("match:"+todayKey()+":"+currentLesson,15,"Matching game");confetti()}
+    renderStep();
+  }else toast("↺ Not that one. Try again.");
+}
+function checkDictation(){
+  const l=lesson(currentLesson),box=document.getElementById("dictationBox");
+  matchState.dictation=box.value;matchState.dictChecked=true;
+  const ok=normalise(box.value)===normalise(personalise(l.sentences[0]).replace(/____/g,state.name||""));
+  if(ok)rewardOnce("dictation:"+todayKey()+":"+l.id,15,"Dictation");
+  renderStep();
+  const f=document.getElementById("dictationFeedback");
+  if(f)f.innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"✅ Perfect dictation!":"↺ Compare carefully."} Answer: <b>${esc(personalise(l.sentences[0]))}</b></div>`;
+}
+function recordSpeech(i){
+  const l=lesson(currentLesson),status=document.getElementById("speech-"+i);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  // Record playback when the browser allows it
+  if(navigator.mediaDevices&&window.MediaRecorder){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      const rec=new MediaRecorder(stream),chunks=[];
+      rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{
+        stream.getTracks().forEach(t=>t.stop());
+        const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}));
+        const audio=document.createElement("audio");audio.controls=true;audio.src=url;audio.style.width="100%";audio.style.marginTop="10px";
+        status.appendChild(document.createElement("br"));status.appendChild(audio);
+      };
+      rec.start();setTimeout(()=>{if(rec.state!=="inactive")rec.stop()},6000);
+    }).catch(()=>{});
+  }
+  if(!SR){status.innerHTML="🎧 This browser cannot check speaking. Listen, repeat out loud 3 times, then continue.";return}
+  const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
+  status.textContent="🎙️ Listening… speak now.";
+  r.onresult=e=>{
+    const said=e.results[0][0].transcript;
+    const target=personalise(l.sentences[i]).replace(/____/g,state.name||"");
+    const score=speechScore(target,said);
+    const saidWords=new Set(normalise(said).split(" "));
+    const marked=target.split(/\s+/).map(w=>`<span class="${saidWords.has(normalise(w))?"word-ok":"word-miss"}">${esc(w)}</span>`).join(" ");
+    status.innerHTML=`You said: <b>“${esc(said)}”</b><br>Target: ${marked}<br>${score>=80?"✅ Excellent pronunciation!":score>=55?"👍 Good! Practise the red words.":"↺ Listen slowly, then say the red words."} <b>${score}% match</b>`;
+    if(score>=55){if(rewardOnce("speak:"+todayKey()+":"+l.id+":"+i,10,"Speaking practice"))state.daily.speak++;touchStudy();save()}
+  };
+  r.onerror=e=>{status.textContent="Microphone: "+e.error+". Check microphone permission, or listen and repeat out loud."};
+  try{r.start()}catch(e){status.textContent="Microphone could not start. Listen and repeat out loud."}
+}
+function readStep(l){
+  const dict={};LESSONS.forEach(x=>x.words.forEach((w,i)=>dict[w.toLowerCase()]=x.thaiWords[i]));
+  const readingHtml=l.reading.split(/(\s+)/).map(part=>{
+    const clean=part.toLowerCase().replace(/[^a-z']/g,"");
+    return dict[clean]?`<button class="story-word known" onclick="toast('${esc(clean)} = ${esc(dict[clean])}')">${esc(part)}</button>`:esc(part);
+  }).join("");
+  const choices=[l.dialogue[1][1],l.sentences[0],l.challenge];
+  return `<div class="grid two">
+    <div class="card"><h2>💬 Dialogue quest</h2>
+      <div class="dialogue">
+        <div class="bubble"><b>A:</b> ${esc(personalise(l.dialogue[0][1]))}</div>
+        ${dialogueChoice!==null?`<div class="bubble b"><b>You:</b> ${esc(personalise(choices[dialogueChoice]))}</div>
+        <div class="bubble"><b>A:</b> ${esc(personalise(l.dialogue[2][1]))}</div>
+        <div class="bubble b"><b>B:</b> ${esc(personalise(l.dialogue[3][1]))}</div>`:""}
+      </div>
+      ${dialogueChoice===null?`<p><b>Choose your answer:</b></p>${choices.map((c,i)=>`<button class="choice" onclick="dialogueChoice=${i};if(${i}===0)rewardOnce('dialogue:'+todayKey()+':'+${l.id},10,'Dialogue quest');renderStep()">${esc(personalise(c))}</button>`).join("")}`
+      :`<div class="feedback ${dialogueChoice===0?"good":"info"}">${dialogueChoice===0?"✅ Best answer for this dialogue!":"Good sentence. The first answer fits the dialogue best."}</div>
+        <button class="btn soft" onclick="dialogueChoice=null;renderStep()">↺ Play again</button>`}
+      <p class="thai">${thaiText(l.dialogueTh)}</p>
+      <button class="btn" onclick="speakDialogue()">🔊 Listen to the dialogue</button>
+    </div>
+    <div class="card"><h2>📖 Reading</h2>
+      <div class="reading">${readingHtml}</div>
+      <p class="muted small">Tap a highlighted word for Thai.</p>
+      <p class="thai">${thaiText(l.readingTh)}</p>
+      <button class="btn soft" onclick="speakText(${JSON.stringify(l.reading)},.88)">🔊 Listen</button>
+      <h3 style="margin-top:20px">Quick check</h3><p><b>${esc(l.readingQuestion)}</b></p>
+      <div id="readingChoices">${l.readingChoices.map((c,i)=>`<button class="choice" onclick="answerReading(${i},this)">${esc(c)}</button>`).join("")}</div>
+      <div id="readingFeedback"></div>
+    </div></div>`;
+}
+
+// ===== Teacher OS (local prototype, no AI tutor) =====
+function renderTeacher(){ensureV3();renderTeacherBase();renderTeacherExtra()}
+function osStats(){
+  const os=state.teacherOS;
+  const avg=os.reports.length?Math.round(os.reports.reduce((a,r)=>a+(r.score||0),0)/os.reports.length):0;
+  const today=todayKey();
+  const eventsToday=os.events.filter(e=>e.date===today).length;
+  return {students:os.students.length,reports:os.reports.length,avg,eventsToday,prospects:os.prospects.filter(p=>p.status!=="Student").length,paid:os.payments.reduce((a,p)=>a+(Number(p.amount)||0),0)};
+}
+function renderTeacherExtra(){
+  ensureV3();
+  const root=document.getElementById("teacherExtra");if(!root)return;
+  const os=state.teacherOS,s=osStats();
+  const skillNames=["Words","Speaking","Reading","Quiz","Writing"];
+  const heat=skillNames.map((name,i)=>{
+    const val=os.reports.length?Math.max(35,Math.min(98,s.avg+[-4,3,6,0,-7][i])):0;
+    return `<div class="${val>=75?"good":val>=55?"mid":val?"low":""}">${name}<br>${val?val+"%":"—"}</div>`;
+  }).join("");
+  root.innerHTML=`
+  <div class="section-head"><div><h2>🧑‍🏫 Teacher OS</h2><p>Local prototype: class, result codes, calendar, prospects and payments. Real cloud sync needs Monji to choose a service and get parent consent.</p></div></div>
+  <div class="kpi-grid">
+    <div class="card stat"><div class="num">${s.students}</div><div class="label">Students</div></div>
+    <div class="card stat"><div class="num">${s.reports}</div><div class="label">Results imported</div></div>
+    <div class="card stat"><div class="num">${s.avg||"—"}${s.avg?"%":""}</div><div class="label">Average quiz</div></div>
+    <div class="card stat"><div class="num">${s.eventsToday}</div><div class="label">Lessons today</div></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>📥 Import a student result code</h3>
+      <p class="muted small">The student copies the code at the end of a lesson and sends it by LINE. Paste it here.</p>
+      <textarea id="reportCodeBox" placeholder="Paste result code here…" style="min-height:76px"></textarea>
+      <div class="toolbar" style="margin-top:10px"><button class="btn" onclick="importReportCode()">Import result</button>
+      <button class="btn soft" onclick="exportTeacherCSV()">⬇ Export CSV</button></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="data"><tr><th>Student</th><th>Lesson</th><th>Score</th><th>Date</th></tr>
+      ${os.reports.slice(-8).reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${r.lesson}. ${esc(r.title)}</td><td><b>${r.score}%</b></td><td>${esc(r.date)}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">No result imported yet.</td></tr>'}
+      </table></div>
+    </div>
+    <div class="card"><h3>🎯 Skill map</h3><div class="heat">${heat}</div>
+      <p class="muted small">Estimated from imported quiz results. It becomes precise when cloud tracking is connected.</p>
+      <h3>🌅 Morning summary</h3>
+      <p>${s.eventsToday} lesson(s) today · ${s.reports} result(s) imported · ${s.prospects} prospect(s) to follow up.</p>
+      <button class="btn soft" onclick="copyMorningSummary()">📋 Copy morning summary</button>
+      <h3 style="margin-top:18px">👥 Class list</h3>
+      <div class="toolbar"><input id="newStudent" placeholder="Student first name or nickname"><button class="btn" onclick="addStudent()">Add</button></div>
+      <p>${os.students.map((n,i)=>`<span class="badge" style="margin:3px">${esc(n)} <button aria-label="Remove ${esc(n)}" style="border:0;background:transparent" onclick="removeStudent(${i})">×</button></span>`).join("")||'<span class="muted">No student yet.</span>'}</p>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>🛠️ Lesson builder — no code</h3>
+      <div class="field"><label>Lesson title</label><input id="customTitle" placeholder="At the market"></div>
+      <div class="field"><label>Words, one per line: English = Thai</label><textarea id="customWords" placeholder="market = ตลาด&#10;price = ราคา&#10;cheap = ถูก"></textarea></div>
+      <div class="field"><label>Sentences, one per line</label><textarea id="customSentences" placeholder="How much is this?&#10;It is cheap."></textarea></div>
+      <div class="toolbar"><button class="btn gold" onclick="buildCustomLesson()">Build lesson</button>
+      <span class="muted small">${state.customLessons.length} custom lesson(s) saved on this device</span></div>
+      <div id="customLessonOut"></div>
+    </div>
+    <div class="card"><h3>📅 Lessons, prospects and payments</h3>
+      <div class="field"><label>Add a lesson / reminder</label><div class="toolbar"><input id="eventDate" type="date"><input id="eventTitle" placeholder="Nina — Lesson 8" style="flex:1"><button class="btn" onclick="addEvent()">Add</button></div></div>
+      <ul>${os.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6).map(e=>`<li><b>${esc(e.date)}</b> · ${esc(e.title)}</li>`).join("")||'<li class="muted">No lesson planned.</li>'}</ul>
+      <div class="field"><label>Add a prospect</label><div class="toolbar"><input id="prospectName" placeholder="Parent / student name" style="flex:1"><select id="prospectStatus"><option>New</option><option>Trial booked</option><option>Student</option><option>Later</option></select><button class="btn" onclick="addProspect()">Add</button></div></div>
+      <ul>${os.prospects.slice(-6).map(p=>`<li>${esc(p.name)} · <span class="badge">${esc(p.status)}</span></li>`).join("")||'<li class="muted">No prospect yet.</li>'}</ul>
+      <div class="field"><label>Record a payment (THB)</label><div class="toolbar"><input id="payName" placeholder="Student" style="flex:1"><input id="payAmount" type="number" min="0" placeholder="Amount"><button class="btn" onclick="addPayment()">Add</button></div></div>
+      <p><b>Total recorded:</b> ${s.paid.toLocaleString()} THB</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>📣 Growth kit</h3>
+    <p class="muted">Ready-to-copy texts. Monji validates every message before sending. No automatic contact with parents.</p>
+    <div class="toolbar">
+      <button class="btn soft" onclick="copyGrowthText('line')">💬 LINE homework message</button>
+      <button class="btn soft" onclick="copyGrowthText('facebook')">📘 Facebook post</button>
+      <button class="btn soft" onclick="copyGrowthText('review')">⭐ Ask for a review</button>
+      <a class="btn gold" href="tutor.html" style="text-decoration:none">🌐 Open tutor page</a>
+      <button class="btn ghost" onclick="printPoster()">🖨️ Print QR poster</button>
+    </div>
+  </div>`;
+}
+function importReportCode(){
+  try{
+    const raw=document.getElementById("reportCodeBox").value.trim();
+    const data=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,"+").replace(/_/g,"/")))));
+    if(data.app!=="BrightPath")throw new Error("bad");
+    state.teacherOS.reports.push(data);
+    if(data.name&&!state.teacherOS.students.includes(data.name))state.teacherOS.students.push(data.name);
+    save();renderTeacherExtra();toast("Result imported ✓");
+  }catch(e){toast("That result code is not valid")}
+}
+function addStudent(){const v=document.getElementById("newStudent").value.trim();if(!v)return;state.teacherOS.students.push(v);save();renderTeacherExtra()}
+function removeStudent(i){state.teacherOS.students.splice(i,1);save();renderTeacherExtra()}
+function addEvent(){const d=document.getElementById("eventDate").value,t=document.getElementById("eventTitle").value.trim();if(!d||!t)return;state.teacherOS.events.push({date:d,title:t});save();renderTeacherExtra()}
+function addProspect(){const n=document.getElementById("prospectName").value.trim();if(!n)return;state.teacherOS.prospects.push({name:n,status:document.getElementById("prospectStatus").value});save();renderTeacherExtra()}
+function addPayment(){const n=document.getElementById("payName").value.trim(),a=Number(document.getElementById("payAmount").value);if(!n||!a)return;state.teacherOS.payments.push({name:n,amount:a,date:todayKey()});save();renderTeacherExtra()}
+function copyMorningSummary(){
+  const s=osStats();
+  copyText(`🌅 BrightPath morning summary\nLessons today: ${s.eventsToday}\nResults imported: ${s.reports}\nAverage quiz: ${s.avg||"—"}%\nProspects to follow up: ${s.prospects}`,"Morning summary copied ✓");
+}
+function exportTeacherCSV(){
+  const rows=[["student","lesson","title","score","stars","date"],...state.teacherOS.reports.map(r=>[r.name,r.lesson,r.title,r.score,r.stars,r.date])];
+  const csv=rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="brightpath-results.csv";a.click();
+}
+function buildCustomLesson(){
+  const title=document.getElementById("customTitle").value.trim()||"My lesson";
+  const pairs=document.getElementById("customWords").value.split("\n").map(x=>x.split("=").map(y=>y.trim())).filter(x=>x[0]);
+  while(pairs.length<6)pairs.push(["word "+(pairs.length+1),"คำศัพท์"]);
+  const words=pairs.slice(0,6).map(x=>x[0]),thaiWords=pairs.slice(0,6).map(x=>x[1]||"");
+  const sentences=document.getElementById("customSentences").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  while(sentences.length<3)sentences.push("I can say "+words[sentences.length]+".");
+  const id=1000+state.customLessons.length+1;
+  const custom={id,title,thaiTitle:"บทเรียนของครู",icon:"🛠️",words,thaiWords,sentences:sentences.slice(0,3),thai:["","",""],
+    tipEn:"Practise each word, then say the sentences out loud.",tipTh:"ฝึกคำศัพท์แล้วพูดประโยคออกเสียง",
+    dialogue:[["A",sentences[0]],["B",sentences[1]],["A","Can you say it again?"],["B",sentences[2]]],dialogueTh:"",
+    reading:sentences.join(" ")+" The student practises the new words with the teacher, then does the homework at home for ten minutes. Short practice every day helps the words stay in memory.",
+    readingTh:"",readingQuestion:"How long is the homework practice?",readingChoices:["Ten minutes","One hour","All day"],readingAnswer:0,
+    writingEn:"Write three sentences with the new words.",writingTh:"เขียนสามประโยคโดยใช้คำศัพท์ใหม่",challenge:sentences[2]};
+  state.customLessons.push(custom);LESSONS.push(custom);save();
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify(custom)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  const url=new URL(location.href);url.search="";url.searchParams.set("custom",payload);url.searchParams.set("title","Homework: "+title);
+  document.getElementById("customLessonOut").innerHTML=`<div class="feedback good">Lesson built ✓ Preview it before sending.</div>
+    <div class="linkbox">${esc(url.toString())}</div>
+    <div class="toolbar" style="margin-top:10px"><button class="btn" onclick="openLesson(${id})">👀 Preview</button>
+    <button class="btn soft" onclick="copyText(${JSON.stringify(url.toString())},'Custom homework link copied ✓')">📋 Copy student link</button></div>`;
+}
+function copyGrowthText(kind){
+  const link=new URL("./",location.href).toString();
+  const texts={
+    line:`สวัสดีครับ/ค่ะ วันนี้มีการบ้านภาษาอังกฤษ BrightPath ใช้เวลาประมาณ 10 นาทีครับ/ค่ะ\n${link}\nทำเสร็จแล้วส่งรหัสผลลัพธ์ให้ครูได้เลยครับ/ค่ะ`,
+    facebook:`🌟 English homework does not have to be boring.\nBrightPath English helps Thai students aged 11–15 practise words, listening, speaking, reading and writing in about 10 minutes a day.\nTry it here: ${link}`,
+    review:`Thank you for learning with BrightPath English. If the lessons helped your child, a short Google review would mean a lot and help other parents in Phuket find us.`
+  };
+  copyText(texts[kind],"Text copied ✓");
+}
+function printPoster(){
+  const link=new URL("./",location.href).toString();
+  document.getElementById("printRoot").innerHTML=`<div style="text-align:center;padding:40px">
+    <h1 style="font-size:54px">🌟 BrightPath English</h1>
+    <p style="font-size:28px">English homework in about 10 minutes a day</p>
+    <p style="font-size:24px">สำหรับนักเรียนอายุ 11–15 ปี</p>
+    <p style="font-size:22px;word-break:break-all">${esc(link)}</p>
+    <p>Ask your teacher for the QR code and your homework lesson.</p></div>`;
+  window.print();
+}
+ensureV3();
+
+renderAll();
+if(assignment) setTimeout(()=>toast("📚 Your homework lesson is ready"),500);
+</script>
+</body>
+</html>
