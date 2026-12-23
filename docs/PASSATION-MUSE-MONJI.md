@@ -337,3 +337,15 @@ Sources V3 à modifier, jamais seulement le fichier généré :
 - `v3/tutor.html` : page publique du professeur, contacts LINE/WhatsApp encore à remplacer.
 
 Limite importante : le Teacher OS est local au navigateur du professeur. Les élèves envoient un code de résultat par LINE et Mongi l'importe. Il n'y a pas encore de comptes, de synchronisation cloud ni de suivi automatique à distance. Cette étape exige le choix d'un service, l'accord des parents et une politique de données claire pour des enfants.
+
+## Autres assistants possibles
+
+Mongi n'est pas obligé de passer par Muse. Le dépôt GitHub est le centre du projet et ce fichier de passation peut aussi être donné à un autre assistant.
+
+- ChatGPT avec la connexion GitHub normale peut lire le dépôt et répondre aux questions, mais cette connexion seule ne modifie pas le code.
+- Codex, l'agent de code d'OpenAI, peut modifier le dépôt, créer une branche et proposer une demande de fusion, selon l'abonnement ChatGPT de Mongi.
+- Claude Code peut aussi modifier le dépôt depuis son ordinateur.
+- Muse peut modifier le dépôt et aider aussi pour les visuels, les textes, les rappels et l'organisation.
+- Mongi peut toujours modifier un fichier directement sur le site GitHub.
+
+Dans tous les cas, il faut garder les versions, montrer les changements avant publication quand c'est important, et ne jamais mettre de secret ni de donnée personnelle d'élève dans le dépôt public.
